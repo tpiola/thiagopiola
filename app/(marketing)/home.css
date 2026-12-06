@@ -133,7 +133,7 @@
 .tp-edu li:first-child{padding-top:0}
 .tp-edu li:last-child{border-bottom:0;padding-bottom:0}
 .tp-edu li span:last-child{font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--tp-dim);white-space:nowrap;padding-top:3px}
-.tp-edu li span.tp-prog{color:var(--tp-sky)}
+.tp-edu li span.tp-prog{color:#1A64B8}
 
 /* COMPETÊNCIAS */
 .tp-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
