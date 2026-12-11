@@ -15,7 +15,7 @@ import {
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { useLocale } from "@/lib/i18n";
-import { links, socials, wa } from "@/lib/portfolio";
+import { links, socials, wa } from "@/lib/content";
 import { useCopy } from "./useCopy";
 import { Magnetic } from "./Magnetic";
 import "./pf.css";

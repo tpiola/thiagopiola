@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { socials } from "../lib/portfolio";
+import { socials } from "../lib/content";
 
 const PAGES = [
   { path: "/", title: /Farmacêutico Responsável Técnico/ },
@@ -108,12 +108,23 @@ test.describe("navegação", () => {
     expect(hrefs).toEqual(["/atuacao", "/trajetoria", "/casos", "/contato"]);
   });
 
+  test("alvos de toque com pelo menos 44 px no topo", async ({ page }) => {
+    await page.goto("/");
+    const sizes = await page.locator("header a:visible, header button:visible").evaluateAll((els) =>
+      els.map((e) => {
+        const r = e.getBoundingClientRect();
+        return { h: r.height, w: r.width, t: e.textContent?.trim() };
+      }),
+    );
+    for (const s of sizes) expect(s.h, `altura de "${s.t}"`).toBeGreaterThanOrEqual(44);
+  });
+
   test("troca de idioma", async ({ page }) => {
     await page.goto("/");
     await page.locator("button.pf-lang").click();
-    await expect(page.locator("h1")).toContainText("Twelve years");
+    await expect(page.locator("h1")).toContainText("Expert in high-demand");
     await page.locator("button.pf-lang").click();
-    await expect(page.locator("h1")).toContainText("Doze anos");
+    await expect(page.locator("h1")).toContainText("Especialista em operação");
   });
 });
 

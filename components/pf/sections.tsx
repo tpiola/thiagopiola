@@ -12,7 +12,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
-import { links, wa, type Copy } from "@/lib/portfolio";
+import { links, wa, type Copy } from "@/lib/content";
 import { useCopy } from "./useCopy";
 import { Magnetic } from "./Magnetic";
 import { CountUp } from "./CountUp";
@@ -90,10 +90,17 @@ export function Hero() {
               </em>
             </span>
           </h1>
-          <p className="pf-lead pf-in" style={{ ["--d" as string]: "520ms" }}>
+          <ul className="pf-hero-skills" aria-label={c.expertise.kicker}>
+            {c.hero.skills.map((sk, i) => (
+              <li key={sk} className="pf-in" style={{ ["--d" as string]: `${480 + i * 70}ms` }}>
+                {sk}
+              </li>
+            ))}
+          </ul>
+          <p className="pf-lead pf-in" style={{ ["--d" as string]: "620ms" }}>
             {c.hero.lead}
           </p>
-          <div className="pf-hero-ctas pf-in" style={{ ["--d" as string]: "640ms" }}>
+          <div className="pf-hero-ctas pf-in" style={{ ["--d" as string]: "740ms" }}>
             <Magnetic>
               <a
                 className="pf-btn"
@@ -145,7 +152,7 @@ export function Hero() {
 export function Proof() {
   const c = useCopy();
   return (
-    <section className="pf-proof" aria-label={c.recognition.kicker}>
+    <section className="pf-proof" aria-label={c.proof[0].label}>
       <div className="pf-wrap pf-proof-grid">
         {c.proof.map((p) => (
           <div className="pf-proof-item rv" key={p.label}>
@@ -246,22 +253,27 @@ export function Value({ heading = true }: { heading?: boolean }) {
   );
 }
 
-export function Recognition() {
+export function Expertise() {
   const c = useCopy();
-  const r = c.recognition;
+  const e = c.expertise;
   return (
-    <section className="pf-recog" aria-labelledby="pf-recog">
-      <div className="pf-wrap pf-recog-in rv-s">
-        <span className="pf-recog-mark" aria-hidden>
-          ✦
-        </span>
-        <div>
-          <p className="pf-kicker">{r.kicker}</p>
-          <h2 id="pf-recog" className="pf-h3">
-            {r.title}
+    <section className="pf-section pf-expertise" aria-labelledby="pf-expertise">
+      <div className="pf-wrap">
+        <header className="pf-head">
+          <p className="pf-kicker rv">{e.kicker}</p>
+          <h2 id="pf-expertise" className="pf-h2 rv-clip">
+            {e.title}
           </h2>
-          <p className="pf-sub">{r.text}</p>
-        </div>
+        </header>
+        <ol className="pf-exp-list">
+          {e.items.map((it, i) => (
+            <li key={it.title} className="pf-exp rv-l" onPointerMove={spotlight}>
+              <span className="pf-exp-i">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{it.title}</h3>
+              <p>{it.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

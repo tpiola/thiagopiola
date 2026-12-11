@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
-import type { Copy } from "@/lib/portfolio";
+import type { Copy } from "@/lib/content";
 import { useCopy } from "./useCopy";
 
 /** Casos em cartões que se empilham: cada um prende no topo e o próximo desliza por cima. */

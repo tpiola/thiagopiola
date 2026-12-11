@@ -1,11 +1,11 @@
 import { Journey } from "@/components/pf/Journey";
-import { CtaBand, NextPage, PageIntro, Recognition } from "@/components/pf/sections";
+import { CtaBand, NextPage, PageIntro } from "@/components/pf/sections";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/trajetoria",
   "Trajetória",
-  "De 2008 na farmácia hospitalar a mais de 12 anos como responsável técnico em grande rede. Formação em Farmácia (UNIFRAN), dois MBAs em gestão e finalista do Farmacêutico Notável RD Saúde 2025.",
+  "De 2008 na farmácia hospitalar a mais de 12 anos como responsável técnico em grande rede. Formação em Farmácia (UNIFRAN), dois MBAs em gestão e Google GEAR.",
 );
 
 export default function TrajetoriaPage() {
@@ -13,7 +13,6 @@ export default function TrajetoriaPage() {
     <>
       <PageIntro page="trajetoria" />
       <Journey />
-      <Recognition />
       <CtaBand />
       <NextPage href="/casos" />
     </>

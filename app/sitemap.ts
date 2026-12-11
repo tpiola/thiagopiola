@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${site.url}/privacidade`,
       changeFrequency: "yearly",
       priority: 0.3,
-      lastModified: new Date("2026-06-01"),
+      lastModified: new Date("2026-12-11"),
     },
   ];
 }
