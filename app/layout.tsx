@@ -1,5 +1,207 @@
-import type {Metadata} from 'next';import {Geist,Geist_Mono} from 'next/font/google';import {Header} from '@/components/layout/Header';import {Footer} from '@/components/layout/Footer';import {SmoothScroll} from '@/components/layout/SmoothScroll';import {PageTransition} from '@/components/layout/PageTransition';import {MagneticCursor} from '@/components/ui/magnetic-cursor';import {Analytics} from '@/components/shared/Analytics';import {site} from '@/lib/content';import './globals.css';
-const inter=Geist({subsets:['latin'],variable:'--font-inter',display:'swap'});const display=Geist({subsets:['latin'],variable:'--font-display',weight:['600','700'],display:'swap'});const mono=Geist_Mono({subsets:['latin'],variable:'--font-mono',weight:['400','500'],preload:false,display:'swap'});
-export const metadata:Metadata={metadataBase:new URL(site.url),title:{default:'Thiago Piola | Farmacêutico CRF/SP 58.519 · Operação, treinamento e adesão ao tratamento',template:'%s | Thiago Piola'},description:'Farmacêutico responsável técnico há mais de 12 anos em grande rede de varejo farmacêutico. Finalista do Farmacêutico Notável 2025 entre 14 mil farmacêuticos. Treinamento de equipes, operação de drogarias, programas de adesão e projetos com a indústria.',alternates:{canonical:'/'},openGraph:{type:'website',locale:'pt_BR',siteName:site.name,url:site.url,title:'Thiago Piola · Farmacêutico | Entre a receita e o paciente',description:'12+ anos como RT em grande rede. Finalista Farmacêutico Notável 2025. Treinamento, operação e adesão ao tratamento.',images:[{url:'/images/og-v4.jpg',width:1200,height:630}]},twitter:{card:'summary_large_image'},robots:{index:true,follow:true},icons:{icon:'/favicon-v4.svg'}};
-const graph={'@context':'https://schema.org','@graph':[{'@type':'Person','@id':site.url+'/#person',name:site.fullName,alternateName:site.name,jobTitle:'Farmacêutico Responsável Técnico',identifier:site.credential,url:site.url,email:'mailto:'+site.email,telephone:'+55-16-99233-3344',address:{'@type':'PostalAddress',addressLocality:'Franca',addressRegion:'SP',addressCountry:'BR'},alumniOf:{'@type':'CollegeOrUniversity',name:'Universidade de Franca (UNIFRAN)'},hasCredential:[{'@type':'EducationalOccupationalCredential',credentialCategory:'Registro profissional',name:'CRF/SP 58.519',recognizedBy:{'@type':'Organization',name:'Conselho Regional de Farmácia do Estado de São Paulo',url:'https://www.crfsp.org.br'}},{'@type':'EducationalOccupationalCredential',credentialCategory:'MBA',name:'MBA em Gestão Empresarial'},{'@type':'EducationalOccupationalCredential',credentialCategory:'MBA',name:'MBA em Gestão Estratégica'},{'@type':'EducationalOccupationalCredential',credentialCategory:'certificate',name:'Google GEAR — IA e Agentes Inteligentes'}],award:'Finalista do prêmio Farmacêutico Notável RD Saúde 2025',knowsAbout:['Farmácia comunitária','Farmácia hospitalar','Adesão ao tratamento','Programas de suporte ao paciente','Boas Práticas Farmacêuticas','RDC 44/2009','Portaria 344/98','Serviços farmacêuticos','Agonistas de GLP-1','Treinamento de equipes de farmácia','Execução no ponto de venda','Indicadores operacionais','Educação em saúde'],sameAs:['https://www.linkedin.com/in/thiago-piolaoficial','https://thiago.ai.studio/','https://thiagopiola.notion.site/','https://x.com/thiago_piola','https://www.instagram.com/othiagopiolaoficial']},{'@type':'WebSite','@id':site.url+'/#website',url:site.url,name:site.name,inLanguage:'pt-BR',publisher:{'@id':site.url+'/#person'}}]};
-export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="pt-BR" className={inter.variable+' '+display.variable+' '+mono.variable}><body><a className="skip-link" href="#main">Pular para o conteúdo</a><SmoothScroll><Header/><PageTransition><main id="main">{children}</main></PageTransition><Footer/></SmoothScroll><MagneticCursor/><Analytics/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(graph).replace(/</g,'\\u003c')}}/></body></html>;}
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@/components/Analytics";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { CookieConsent } from "@/components/CookieConsent";
+import { JsonLd } from "@/components/JsonLd";
+import { SkipLink } from "@/components/SkipLink";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { I18nProvider } from "@/lib/i18n";
+import { site } from "@/lib/content";
+import "./globals.css";
+
+const geistSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const description =
+  "Farmacêutico com atuação técnico-comercial em saúde — operação farmacêutica, hospitalar, treinamento, vendas consultivas e tecnologia.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Thiago Piola | Farmacêutico CRF/SP 58.519 — Atuação técnico-comercial em saúde",
+    template: "%s | Thiago Piola — Farmacêutico CRF/SP 58.519",
+  },
+  description,
+  authors: [{ name: "Thiago Biasoli Garcia Piola", url: site.url }],
+  creator: "Thiago Piola",
+  publisher: "Thiago Biasoli Garcia Piola",
+  keywords: [
+    "Thiago Piola",
+    "Thiago Biasoli Garcia Piola",
+    "farmacêutico CRF SP",
+    "CRF-SP 58.519",
+    "farmacêutico técnico-comercial",
+    "atuação em saúde",
+    "vendas consultivas saúde",
+    "treinamento equipes farmácia",
+    "treinamento de equipes farmácia",
+    "operação farmacêutica",
+    "farmácia hospitalar",
+    "vendas consultivas",
+    "inteligência artificial farmácia",
+    "automação farmácia",
+    "n8n automação",
+    "Google GEAR",
+    "agentes IA",
+    "MBA gestão farmacêutica",
+    "visão de negócio farma",
+    "Droga Raia",
+    "RD Saúde",
+    "franca sp",
+    "farmacêutico digital",
+    "farmacêutico empreendedor",
+    "comunicação técnica",
+    "relacionamento profissional",
+    "gestão de indicadores",
+    "pharmaceutical sales",
+    "pharma operations",
+    "pharmaceutical executive",
+    "pharma business development",
+    "healthtech",
+    "digital health Brazil",
+    "Rei das Vendas",
+    "liderança farmacêutica",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: site.url,
+    languages: {
+      "pt-BR": site.url,
+      en: site.url,
+    },
+  },
+  openGraph: {
+    type: "profile",
+    locale: "pt_BR",
+    url: site.url,
+    siteName: "Thiago Piola — Farmacêutico CRF/SP 58.519",
+    title: "Thiago Piola | Farmacêutico CRF/SP 58.519 — Atuação técnico-comercial em saúde",
+    description,
+    countryName: "Brasil",
+    firstName: "Thiago",
+    lastName: "Piola",
+    username: "ThiagoPiola07",
+    gender: "male",
+    images: [
+      {
+        url: "/images/og-card.webp",
+        width: 1200,
+        height: 630,
+        alt: "Thiago Piola — Farmacêutico CRF/SP 58.519 — Atuação técnico-comercial em saúde",
+        type: "image/webp",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Thiago Piola | Farmacêutico CRF/SP 58.519 — Atuação técnico-comercial em saúde",
+    description,
+    creator: "@ThiagoPiola07",
+    images: ["/images/og-card.webp"],
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    shortcut: "/favicon.svg",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+    other: [
+      { rel: "icon", url: "/favicon.svg" },
+    ],
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || "",
+  },
+  category: "healthcare technology",
+  classification: "Business, Technology, Healthcare",
+  other: {
+    "geo.region": "BR-SP",
+    "geo.placename": "Franca",
+    "geo.position": "-20.5386;-47.4008",
+    ICBM: "-20.5386, -47.4008",
+  },
+  manifest: "/manifest.json",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
+  ],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(){try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"}document.documentElement.classList.add(t)}catch(e){}})()
+            `.trim(),
+          }}
+        />
+        {(process.env.NEXT_PUBLIC_GA_ID && (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  gtag('js', new Date());
+                  gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', {
+                    page_path: window.location.pathname,
+                  });
+                `.trim(),
+              }}
+            />
+          </>
+        )) as unknown as React.ReactNode}
+      </head>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} bg-surface font-sans text-foreground antialiased`}
+      >
+        <SkipLink />
+        <JsonLd />
+        <ThemeProvider>
+          <I18nProvider>
+            {children}
+            <SpeedInsights />
+            <CookieConsent />
+            <Analytics />
+          </I18nProvider>
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
