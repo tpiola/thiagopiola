@@ -1,36 +1,14 @@
-import type { Metadata } from "next";
-import { SubpageShell } from "@/components/pf/SubpageShell";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Política de Privacidade — Thiago Piola",
-  description:
-    "Política de privacidade e proteção de dados pessoais conforme a Lei Geral de Proteção de Dados (LGPD). Saiba quais dados coletamos, como utilizamos e quais são os seus direitos.",
-  openGraph: {
-    title: "Política de Privacidade — Thiago Piola",
-    description:
-      "Política de privacidade e proteção de dados pessoais conforme a LGPD.",
-    url: "https://thiagopiola.com.br/privacidade",
-    locale: "pt_BR",
-  },
-  twitter: {
-    card: "summary",
-    title: "Política de Privacidade — Thiago Piola",
-    description:
-      "Política de privacidade e proteção de dados pessoais conforme a LGPD.",
-  },
-  alternates: {
-    canonical: "https://thiagopiola.com.br/privacidade",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata = pageMeta(
+  "/privacidade",
+  "Política de Privacidade",
+  "Política de privacidade e proteção de dados pessoais conforme a LGPD: quais dados são coletados, como são usados e quais são os seus direitos.",
+);
 
 export default function PrivacidadePage() {
   return (
-    <SubpageShell>
-      <div className="min-h-screen text-foreground">
+    <div className="min-h-screen text-foreground">
         <div className="mx-auto max-w-3xl px-5 pt-32 pb-20 md:px-8">
           <h1 className="text-3xl font-bold tracking-tight text-foreground mb-2">
             Política de Privacidade
@@ -300,6 +278,5 @@ export default function PrivacidadePage() {
           </section>
         </div>
         </div>
-    </SubpageShell>
   );
 }

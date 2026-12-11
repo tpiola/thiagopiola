@@ -3,23 +3,20 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import type { Copy } from "@/lib/portfolio";
+import { useCopy } from "./useCopy";
 
 /** Casos em cartões que se empilham: cada um prende no topo e o próximo desliza por cima. */
-export function Cases({ c }: { c: Copy }) {
+export function Cases() {
+  const c = useCopy();
   const s = c.cases;
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const n = s.items.length;
 
   return (
-    <section id="casos" className="pf-section" aria-labelledby="pf-cases">
+    <section className="pf-section pf-cases-sec" aria-label={c.pages.casos.kicker}>
       <div className="pf-wrap">
-        <header className="pf-head">
-          <p className="pf-kicker rv">{s.kicker}</p>
-          <h2 id="pf-cases" className="pf-h2 rv-clip">
-            {s.title}
-          </h2>
-        </header>
+        <h2 className="pf-sr">{c.pages.casos.kicker}</h2>
         <div className="pf-stack" ref={ref}>
           {s.items.map((it, i) => (
             <CaseCard

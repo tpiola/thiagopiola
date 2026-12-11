@@ -1,7 +1,7 @@
 /**
- * Conteúdo do portfólio (home). Tudo aqui é fato informado pelo Thiago:
- * nada de métrica, depoimento ou caso inventado.
- * Mesma estrutura em PT e EN.
+ * Conteúdo do portfólio. Tudo aqui é fato informado pelo Thiago:
+ * nada de métrica, depoimento ou caso inventado. Mesma estrutura em PT e EN.
+ * Tom: discreto e seguro, pensado para quem decide contratação.
  */
 
 const WA = "5516992333344";
@@ -11,65 +11,129 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/thiago-piolaoficial",
   cv: "https://thiagopiola.notion.site/",
   email: "contato@thiagopiola.com.br",
+  phone: "(16) 99233-3344",
   crf: "https://www.crfsp.org.br",
-  instagram: "https://www.instagram.com/othiagopiolaoficial",
 };
+
+/** Redes sociais (mesmos perfis do site anterior). */
+export const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/thiago-piolaoficial", pro: true },
+  { label: "Currículo · Notion", href: "https://thiagopiola.notion.site/", pro: true },
+  {
+    label: "Google Developers",
+    href: "https://me.developers.google.com/u/105476544026751993130",
+    pro: true,
+  },
+  { label: "GitHub", href: "https://github.com/tpiola", pro: true },
+  { label: "X", href: "https://x.com/thiago_piola", pro: true },
+  { label: "Instagram", href: "https://www.instagram.com/othiagopiolaoficial", pro: false },
+  { label: "Facebook", href: "https://www.facebook.com/thiagoopiolaoficial", pro: false },
+  { label: "TikTok", href: "https://www.tiktok.com/@tpiola", pro: false },
+  { label: "Telegram", href: "https://t.me/m/pGzbdmS2ZWRh", pro: false },
+] as const;
 
 const pt = {
   nav: [
-    { href: "#atuacao", label: "Atuação" },
-    { href: "#trajetoria", label: "Trajetória" },
-    { href: "#casos", label: "Casos" },
-    { href: "#contato", label: "Contato" },
+    { href: "/atuacao", label: "Atuação" },
+    { href: "/trajetoria", label: "Trajetória" },
+    { href: "/casos", label: "Casos" },
+    { href: "/contato", label: "Contato" },
   ],
   navCta: "WhatsApp",
   navCtaMsg: "Olá, Thiago! Vi seu site e gostaria de conversar.",
+  menu: { open: "Abrir menu", close: "Fechar menu", home: "Início" },
   hero: {
     kicker: "Farmacêutico · CRF/SP 58.519 · Franca, SP",
-    lines: ["Entre a receita e o paciente,", "o tratamento se perde."],
-    accent: "Eu trabalho nesse intervalo.",
-    lead: "Farmacêutico responsável técnico em grande rede há mais de 12 anos, com início na farmácia hospitalar em 2008. Treino equipes, mantenho a operação em conformidade e transformo orientação técnica em resultado no balcão.",
+    lines: ["Doze anos à frente", "de uma farmácia de grande rede."],
+    accent: "Resultado que se repete.",
+    lead: "Responsável técnico desde 2014 e finalista entre cerca de 14 mil farmacêuticos no Farmacêutico Notável RD Saúde 2025. Formo equipes, mantenho a operação em conformidade e transformo boas práticas em processo, para que a loja entregue o mesmo padrão em qualquer turno.",
     primary: "Conversar no WhatsApp",
     primaryMsg: "Olá, Thiago! Vi seu site e gostaria de conversar sobre uma oportunidade.",
-    secondary: "Ver trajetória",
+    secondary: "Ver casos reais",
     badge: "Finalista · Farmacêutico Notável RD Saúde 2025",
     portraitAlt: "Thiago Piola, farmacêutico CRF/SP 58.519",
-    scroll: "Role",
   },
   proof: [
-    { value: "12+", label: "anos como RT em grande rede" },
-    { value: "1/14.000", label: "finalista Farmacêutico Notável RD Saúde 2025" },
-    { value: "2008", label: "início na farmácia hospitalar" },
-    { value: "2", label: "MBAs em gestão concluídos" },
+    { value: 18, prefix: "", suffix: "", label: "anos em farmácia, do hospital ao varejo" },
+    { value: 12, prefix: "", suffix: "+", label: "anos como responsável técnico em grande rede" },
+    {
+      value: 14000,
+      prefix: "1/",
+      suffix: "",
+      label: "finalista no Farmacêutico Notável RD Saúde 2025",
+    },
+    { value: 2, prefix: "", suffix: "", label: "MBAs em gestão concluídos" },
   ],
-  pillars: {
-    kicker: "Para drogarias e redes",
-    title: "Operação que sustenta indicador.",
-    lead: "Para donos, gestores e farmacêuticos que precisam de equipe preparada e processo que funcione no pico do movimento.",
+  manifesto:
+    "Indicador bom não nasce no fim do mês. Nasce no balcão, em cada atendimento bem orientado e em cada processo que a equipe executa sem precisar ser lembrada. É aí que eu trabalho.",
+  value: {
+    kicker: "O que chega junto",
+    title: "Três frentes em que uma farmácia ganha ou perde.",
     items: [
       {
         n: "01",
-        title: "Conformidade sem susto",
-        text: "Boas Práticas Farmacêuticas, controle especial e documentação em dia para atravessar qualquer auditoria.",
+        title: "Conformidade que não depende de sorte",
+        text: "Boas Práticas, controle especial e documentação organizados para atravessar fiscalização e auditoria sem sobressalto.",
         tags: ["RDC 44/2009", "Portaria 344/98", "Auditoria interna"],
       },
       {
         n: "02",
         title: "Equipe que orienta e vende com ética",
-        text: "Treinamento técnico e de atendimento para balconistas e farmacêuticos, com protocolo comum para o balcão.",
+        text: "Treinamento técnico e de atendimento com um protocolo comum: o paciente sai orientado e a loja vende melhor, sem empurrar.",
         tags: ["Atendimento consultivo", "Manuais", "Liderança"],
       },
       {
         n: "03",
-        title: "Leitura da operação",
-        text: "Rotina, escala, indicadores, ruptura e mix lidos com dado, não com impressão. Mais acompanhamento pós-dispensação e fidelização.",
+        title: "Processo que vira indicador",
+        text: "Rotina, escala, ruptura e mix lidos com dado. O que funciona vira padrão e passa a ser acompanhado por colaborador.",
         tags: ["Indicadores", "Mix e ruptura", "Pós-dispensação"],
       },
     ],
   },
+  recognition: {
+    kicker: "Reconhecimento",
+    title: "Finalista entre cerca de 14 mil farmacêuticos.",
+    text: "Farmacêutico Notável RD Saúde 2025, um reconhecimento nacional que destaca ética, compromisso e lealdade.",
+  },
+  explore: {
+    kicker: "Continue",
+    items: [
+      { href: "/atuacao", title: "Atuação", text: "Conformidade, equipe e operação" },
+      { href: "/trajetoria", title: "Trajetória", text: "De 2008 até hoje" },
+      { href: "/casos", title: "Casos", text: "Problemas reais, resolvidos com método" },
+      { href: "/contato", title: "Contato", text: "WhatsApp, e-mail e redes" },
+    ],
+  },
+  cta: {
+    title: "Uma conversa de 15 minutos diz mais que um currículo.",
+    button: "Marcar uma conversa",
+    msg: "Olá, Thiago! Gostaria de marcar uma conversa rápida com você.",
+    secondary: "Currículo completo",
+  },
+  next: "Próxima página",
+  pages: {
+    atuacao: {
+      kicker: "Atuação",
+      title: "Onde eu gero resultado.",
+      lead: "Para drogarias e redes que precisam de equipe preparada, operação em conformidade e processo que funcione no pico do movimento.",
+    },
+    trajetoria: {
+      kicker: "Trajetória",
+      title: "De 2008 até hoje, sempre perto do paciente.",
+      lead: "Do hospital ao varejo, cada etapa somou uma camada: prescrição, conformidade, gestão de equipe e resultado comercial.",
+    },
+    casos: {
+      kicker: "Casos",
+      title: "Problemas reais de loja, resolvidos com método.",
+      lead: "Quatro situações do dia a dia de uma farmácia de grande movimento: o que encontrei, o que fiz e o que ficou como padrão.",
+    },
+    contato: {
+      kicker: "Contato",
+      title: "Vamos conversar.",
+      lead: "Escolha o assunto e a conversa já começa no WhatsApp. Resposta pessoal, sem robô.",
+    },
+  },
   journey: {
-    kicker: "Trajetória",
-    title: "De 2008 até hoje, sempre perto do paciente.",
     hint: "Role para avançar",
     steps: [
       {
@@ -118,9 +182,7 @@ const pt = {
     ],
   },
   cases: {
-    kicker: "Casos",
-    title: "Problemas reais de loja, resolvidos com método.",
-    labels: { found: "O que encontrei", action: "O que fiz", outcome: "Resultado" },
+    labels: { found: "O que encontrei", action: "O que fiz", outcome: "O que ficou" },
     items: [
       {
         tag: "Adesão · Segurança do paciente",
@@ -243,9 +305,7 @@ const pt = {
     ],
   },
   contact: {
-    kicker: "Contato",
-    title: "Vamos conversar.",
-    lead: "Escolha o assunto e a conversa já começa no WhatsApp. Resposta pessoal, sem robô.",
+    intentsTitle: "Sobre o que vamos falar?",
     intents: [
       {
         label: "Vaga de RT ou gestão",
@@ -260,14 +320,17 @@ const pt = {
         msg: "Olá, Thiago! Gostaria de conversar sobre um projeto com a indústria / distribuição.",
       },
     ],
-    or: "ou",
+    direct: "Direto",
+    whatsapp: "WhatsApp",
     email: "E-mail",
-    linkedin: "LinkedIn",
-    cv: "Currículo completo",
+    socialsTitle: "Redes",
     notice: "Por favor, não envie exames, receitas ou outros dados de saúde por aqui.",
   },
   footer: {
     line: "Farmacêutico CRF/SP 58.519 · Franca, SP",
+    pages: "Páginas",
+    socials: "Redes",
+    contact: "Contato",
     crf: "Consultar CRF-SP",
     privacy: "Privacidade",
     rights: "Todos os direitos reservados.",
@@ -281,59 +344,106 @@ export type Copy = typeof pt;
 
 const en: Copy = {
   nav: [
-    { href: "#atuacao", label: "Expertise" },
-    { href: "#trajetoria", label: "Career" },
-    { href: "#casos", label: "Cases" },
-    { href: "#contato", label: "Contact" },
+    { href: "/atuacao", label: "Expertise" },
+    { href: "/trajetoria", label: "Career" },
+    { href: "/casos", label: "Cases" },
+    { href: "/contato", label: "Contact" },
   ],
   navCta: "WhatsApp",
   navCtaMsg: "Hi Thiago! I saw your website and would like to talk.",
+  menu: { open: "Open menu", close: "Close menu", home: "Home" },
   hero: {
     kicker: "Pharmacist · CRF/SP 58.519 · Franca, Brazil",
-    lines: ["Between the prescription and the patient,", "treatment gets lost."],
-    accent: "That gap is where I work.",
-    lead: "Responsible pharmacist at a major retail chain for over 12 years, starting in hospital pharmacy in 2008. I train teams, keep operations compliant and turn technical guidance into results at the counter.",
+    lines: ["Twelve years leading", "a major-chain pharmacy."],
+    accent: "Results that repeat.",
+    lead: "Responsible pharmacist since 2014 and a finalist among about 14,000 pharmacists in the RD Saúde Notable Pharmacist 2025 award. I build teams, keep operations compliant and turn good practice into process, so the store delivers the same standard on every shift.",
     primary: "Chat on WhatsApp",
     primaryMsg: "Hi Thiago! I saw your website and would like to talk about an opportunity.",
-    secondary: "See career",
+    secondary: "See real cases",
     badge: "Finalist · Notable Pharmacist RD Saúde 2025",
     portraitAlt: "Thiago Piola, pharmacist CRF/SP 58.519",
-    scroll: "Scroll",
   },
   proof: [
-    { value: "12+", label: "years as responsible pharmacist at a major chain" },
-    { value: "1/14,000", label: "finalist, Notable Pharmacist RD Saúde 2025" },
-    { value: "2008", label: "started in hospital pharmacy" },
-    { value: "2", label: "MBAs in management completed" },
+    { value: 18, prefix: "", suffix: "", label: "years in pharmacy, from hospital to retail" },
+    {
+      value: 12,
+      prefix: "",
+      suffix: "+",
+      label: "years as responsible pharmacist at a major chain",
+    },
+    { value: 14000, prefix: "1/", suffix: "", label: "finalist, RD Saúde Notable Pharmacist 2025" },
+    { value: 2, prefix: "", suffix: "", label: "MBAs in management completed" },
   ],
-  pillars: {
-    kicker: "For drugstores and chains",
-    title: "Operations that hold the numbers.",
-    lead: "For owners, managers and pharmacists who need a prepared team and processes that work at peak hours.",
+  manifesto:
+    "Good numbers aren't made at the end of the month. They're made at the counter, in every well-guided patient and every process the team runs without being reminded. That's where I work.",
+  value: {
+    kicker: "What comes with me",
+    title: "Three fronts where a pharmacy wins or loses.",
     items: [
       {
         n: "01",
-        title: "Compliance without surprises",
-        text: "Good Pharmacy Practices, controlled substances and documentation in order to pass any audit.",
+        title: "Compliance that doesn't rely on luck",
+        text: "Good Practices, controlled substances and documentation organized to get through inspections and audits without surprises.",
         tags: ["RDC 44/2009", "Ordinance 344/98", "Internal audit"],
       },
       {
         n: "02",
         title: "A team that advises and sells ethically",
-        text: "Technical and service training for clerks and pharmacists, with one shared protocol for the counter.",
+        text: "Technical and service training with one shared protocol: patients leave well informed and the store sells better, without pushing.",
         tags: ["Consultative service", "Manuals", "Leadership"],
       },
       {
         n: "03",
-        title: "Reading the operation",
-        text: "Routine, scheduling, KPIs, stock-outs and mix read with data, not impressions. Plus post-dispensing follow-up and loyalty.",
+        title: "Process that becomes a KPI",
+        text: "Routine, scheduling, stock-outs and mix read with data. What works becomes standard and is tracked per team member.",
         tags: ["KPIs", "Mix and stock-outs", "Follow-up"],
       },
     ],
   },
+  recognition: {
+    kicker: "Recognition",
+    title: "A finalist among about 14,000 pharmacists.",
+    text: "RD Saúde Notable Pharmacist 2025, a national award that highlights ethics, commitment and loyalty.",
+  },
+  explore: {
+    kicker: "Continue",
+    items: [
+      { href: "/atuacao", title: "Expertise", text: "Compliance, team and operations" },
+      { href: "/trajetoria", title: "Career", text: "From 2008 to today" },
+      { href: "/casos", title: "Cases", text: "Real problems, solved with method" },
+      { href: "/contato", title: "Contact", text: "WhatsApp, email and social" },
+    ],
+  },
+  cta: {
+    title: "A 15-minute conversation says more than a résumé.",
+    button: "Book a conversation",
+    msg: "Hi Thiago! I'd like to book a quick conversation with you.",
+    secondary: "Full résumé",
+  },
+  next: "Next page",
+  pages: {
+    atuacao: {
+      kicker: "Expertise",
+      title: "Where I create results.",
+      lead: "For drugstores and chains that need a prepared team, compliant operations and processes that work at peak hours.",
+    },
+    trajetoria: {
+      kicker: "Career",
+      title: "From 2008 to today, always close to the patient.",
+      lead: "From hospital to retail, each stage added a layer: prescriptions, compliance, team management and commercial results.",
+    },
+    casos: {
+      kicker: "Cases",
+      title: "Real store problems, solved with method.",
+      lead: "Four everyday situations in a busy pharmacy: what I found, what I did and what became standard.",
+    },
+    contato: {
+      kicker: "Contact",
+      title: "Let's talk.",
+      lead: "Pick a topic and the conversation starts on WhatsApp. Personal reply, no bots.",
+    },
+  },
   journey: {
-    kicker: "Career",
-    title: "From 2008 to today, always close to the patient.",
     hint: "Scroll to move forward",
     steps: [
       {
@@ -382,9 +492,7 @@ const en: Copy = {
     ],
   },
   cases: {
-    kicker: "Cases",
-    title: "Real store problems, solved with method.",
-    labels: { found: "What I found", action: "What I did", outcome: "Outcome" },
+    labels: { found: "What I found", action: "What I did", outcome: "What stayed" },
     items: [
       {
         tag: "Adherence · Patient safety",
@@ -510,9 +618,7 @@ const en: Copy = {
     ],
   },
   contact: {
-    kicker: "Contact",
-    title: "Let's talk.",
-    lead: "Pick a topic and the conversation starts on WhatsApp. Personal reply, no bots.",
+    intentsTitle: "What shall we talk about?",
     intents: [
       {
         label: "Pharmacist or management role",
@@ -527,14 +633,17 @@ const en: Copy = {
         msg: "Hi Thiago! I'd like to talk about an industry / distribution project.",
       },
     ],
-    or: "or",
+    direct: "Direct",
+    whatsapp: "WhatsApp",
     email: "Email",
-    linkedin: "LinkedIn",
-    cv: "Full résumé",
+    socialsTitle: "Social",
     notice: "Please don't send exams, prescriptions or other health data here.",
   },
   footer: {
     line: "Pharmacist CRF/SP 58.519 · Franca, Brazil",
+    pages: "Pages",
+    socials: "Social",
+    contact: "Contact",
     crf: "Check CRF-SP",
     privacy: "Privacy",
     rights: "All rights reserved.",

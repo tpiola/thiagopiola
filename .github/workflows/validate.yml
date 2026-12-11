@@ -19,43 +19,58 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
+      - run: npm ci
       - name: Lint
-        run: |
-          set -o pipefail
-          npm run lint 2>&1 | tee lint.log
-
-      - name: Upload lint diagnostics
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: thiagopiola-lint-log
-          path: lint.log
-          retention-days: 1
-
+        run: npm run lint
       - name: Typecheck
-        run: |
-          set -o pipefail
-          npm run typecheck 2>&1 | tee typecheck.log
-
-      - name: Upload typecheck diagnostics
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: thiagopiola-typecheck-log
-          path: typecheck.log
-          retention-days: 1
-
+        run: npm run typecheck
       - name: Build
         run: npm run build
+
+  e2e:
+    name: E2E e acessibilidade
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Instalar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Testes de ponta a ponta (páginas, menu, links, redes, axe, redirects, movimento)
+        run: npx playwright test
+      - name: Relatório em caso de falha
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  lighthouse:
+    name: Lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Lighthouse CI (desempenho ≥ 90, acessibilidade ≥ 95, SEO ≥ 95, LCP ≤ 2,5 s)
+        run: npx -y @lhci/cli@0.15 autorun

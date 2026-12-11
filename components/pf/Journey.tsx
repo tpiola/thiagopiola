@@ -2,15 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import type { Copy } from "@/lib/portfolio";
+import { useCopy } from "./useCopy";
 
 /**
  * Efeito-assinatura: a trajetória trava na tela e a rolagem vertical
  * anda pela linha do tempo na horizontal (desktop, sem reduced-motion).
  * No celular ou com reduced-motion vira lista vertical, sem pin.
  */
-export function Journey({ c }: { c: Copy }) {
-  const j = c.journey;
+export function Journey() {
+  const j = useCopy().journey;
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -43,6 +43,7 @@ export function Journey({ c }: { c: Copy }) {
   const { scrollYProgress } = useScroll({ target: section, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, (p) => -p * distance);
   const rail = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const yearX = useTransform(scrollYProgress, [0, 1], [80, -80]);
 
   return (
     <section
@@ -51,21 +52,18 @@ export function Journey({ c }: { c: Copy }) {
       className="pf-journey"
       data-pinned={pinned}
       style={pinned && distance ? { height: `calc(100vh + ${distance}px)` } : undefined}
-      aria-labelledby="pf-journey"
+      aria-label={j.educationTitle === "Formação" ? "Linha do tempo" : "Timeline"}
     >
+      <h2 className="pf-sr">{j.educationTitle === "Formação" ? "Linha do tempo" : "Timeline"}</h2>
       <div className="pf-journey-sticky">
         <motion.div ref={track} className="pf-journey-track" style={pinned ? { x } : undefined}>
-          <div className="pf-jpanel pf-jintro">
-            <p className="pf-kicker">{j.kicker}</p>
-            <h2 id="pf-journey" className="pf-h2">
-              {j.title}
-            </h2>
-            {pinned && (
-              <p className="pf-jhint" aria-hidden>
+          {pinned && (
+            <div className="pf-jpanel pf-jintro" aria-hidden>
+              <p className="pf-jhint">
                 {j.hint} <span>→</span>
               </p>
-            )}
-          </div>
+            </div>
+          )}
 
           {j.steps.map((s, i) => (
             <article
@@ -73,9 +71,13 @@ export function Journey({ c }: { c: Copy }) {
               key={s.when}
               data-last={i === j.steps.length - 1}
             >
-              <span className="pf-jyear" aria-hidden>
+              <motion.span
+                className="pf-jyear"
+                aria-hidden
+                style={pinned ? { x: yearX } : undefined}
+              >
                 {s.year}
-              </span>
+              </motion.span>
               <div className="pf-jbody">
                 <p className="pf-mono-label">{s.when}</p>
                 <h3>{s.role}</h3>
