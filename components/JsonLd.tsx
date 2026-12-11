@@ -76,7 +76,6 @@ export function JsonLd() {
             name: "Conselho Regional de Farmácia do Estado de São Paulo",
           },
         },
-        award: "Farmacêutico Notável 2025",
         knowsAbout: [
           "Farmácia",
           "Vendas Consultivas",
@@ -240,7 +239,7 @@ export function JsonLd() {
             name: "Qual a formação de Thiago Piola?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Thiago Piola é Farmacêutico formado pela UNIFRAN, com registro CRF/SP 58.519. Possui MBA em Gestão Empresarial, MBA em Gestão Estratégica, pós-graduação em Engenharia de IA (em andamento) e certificação GEAR/Google em IA e Agentes Inteligentes. Foi eleito Farmacêutico Notável RD Saúde 2025 entre 14 mil profissionais.",
+              text: "Thiago Piola é Farmacêutico formado pela UNIFRAN, com registro CRF/SP 58.519. Possui MBA em Gestão Empresarial, MBA em Gestão Estratégica, pós-graduação em Engenharia de IA (em andamento) e certificação GEAR/Google em IA e Agentes Inteligentes.",
             },
           },
         ],

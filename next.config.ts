@@ -12,9 +12,6 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 768, 1080, 1200, 1920],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   // Rotas da versão anterior do site (v4) apontam para a home atual, sem 404.
   redirects: async () => [
     {
@@ -25,15 +22,15 @@ const nextConfig: NextConfig = {
     },
     { source: "/politica-de-privacidade", destination: "/privacidade", permanent: true },
     { source: "/termos-de-uso", destination: "/privacidade", permanent: true },
-    { source: "/contato", destination: "/#contato", permanent: true },
-    { source: "/obrigado", destination: "/", permanent: true },
-    { source: "/sobre", destination: "/#trajetoria", permanent: true },
-    { source: "/empresas/:path*", destination: "/#resultados", permanent: true },
+        { source: "/obrigado", destination: "/", permanent: true },
+    { source: "/sobre", destination: "/trajetoria", permanent: true },
+    { source: "/empresas/:path*", destination: "/atuacao", permanent: true },
     { source: "/saude/:path*", destination: "/", permanent: true },
     { source: "/newsletter/:path*", destination: "/", permanent: true },
-    { source: "/blog/cinco-perguntas-para-seu-farmaceutico", destination: "/blog", permanent: true },
-    { source: "/blog/adesao-na-rotina-sem-julgamento", destination: "/blog", permanent: true },
-    { source: "/blog/educacao-em-diabetes-conversa-continuada", destination: "/blog", permanent: true },
+    { source: "/oferta", destination: "/contato", permanent: true },
+    { source: "/diagnostico", destination: "/contato", permanent: true },
+    { source: "/blog", destination: "/", permanent: true },
+    { source: "/blog/:slug*", destination: "/", permanent: true },
   ],
   headers: async () => [
     {

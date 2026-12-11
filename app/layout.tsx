@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CookieConsent } from "@/components/CookieConsent";
@@ -13,6 +13,14 @@ import "./globals.css";
 const geistSans = Geist({
   subsets: ["latin"],
   variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -151,8 +159,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f172a" },
+    { color: "#06080d" },
   ],
 };
 
@@ -163,7 +170,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              (function(){try{var t=localStorage.getItem("theme");if(!t){t=window.matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"}document.documentElement.classList.add(t)}catch(e){}})()
+              (function(){try{document.documentElement.classList.add("dark")}catch(e){}})()
             `.trim(),
           }}
         />
@@ -189,7 +196,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )) as unknown as React.ReactNode}
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-surface font-sans text-foreground antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} bg-surface font-sans text-foreground antialiased`}
       >
         <SkipLink />
         <JsonLd />

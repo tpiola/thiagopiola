@@ -4,29 +4,30 @@ import Lenis from "lenis";
 import { useEffect } from "react";
 import { useReducedMotion } from "framer-motion";
 
-type SmoothScrollProps = {
-  children: React.ReactNode;
-};
+declare global {
+  interface Window {
+    __lenis?: Lenis;
+  }
+}
 
-/** Scroll suave — desativado em mobile e prefers-reduced-motion (performance) */
-export function SmoothScroll({ children }: SmoothScrollProps) {
+/** Scroll suave — desativado em toque e com prefers-reduced-motion (performance). */
+export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
 
   useEffect(() => {
     if (reduce) return;
-
-    const prefersCoarse = window.matchMedia("(pointer: coarse)").matches;
-    if (prefersCoarse) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
 
     const lenis = new Lenis({
-      duration: 1.1,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - 2 ** (-10 * t)),
       smoothWheel: true,
     });
+    window.__lenis = lenis;
 
     const onAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement).closest('a[href^="#"]');
-      if (!target || !(target instanceof HTMLAnchorElement)) return;
+      if (!(target instanceof HTMLAnchorElement)) return;
       const id = target.getAttribute("href");
       if (!id || id === "#") return;
       const el = document.querySelector<HTMLElement>(id);
@@ -47,6 +48,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       document.removeEventListener("click", onAnchorClick);
       cancelAnimationFrame(frame);
       lenis.destroy();
+      window.__lenis = undefined;
     };
   }, [reduce]);
 
