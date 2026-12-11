@@ -57,17 +57,5 @@
       ]
     }
   ],
-  "redirects": [
-    {
-      "source": "/blog",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/privacidade",
-      "destination": "/privacidade",
-      "permanent": true
-    }
-  ],
   "crons": []
 }
