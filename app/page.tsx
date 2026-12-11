@@ -1,7 +1,5 @@
-import { UnifiedPortfolio } from "@/components/UnifiedPortfolio";
+import { Portfolio } from "@/components/pf/Portfolio";
 
 export default function Home() {
-  return (
-    <UnifiedPortfolio />
-  );
+  return <Portfolio />;
 }

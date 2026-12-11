@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { PageShell } from "@/components/motion/PageShell";
+import { SubpageShell } from "@/components/pf/SubpageShell";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade — Thiago Piola",
@@ -31,9 +29,8 @@ export const metadata: Metadata = {
 
 export default function PrivacidadePage() {
   return (
-    <PageShell>
-      <main className="min-h-screen bg-surface text-foreground">
-        <Header />
+    <SubpageShell>
+      <div className="min-h-screen text-foreground">
         <div className="mx-auto max-w-3xl px-5 pt-32 pb-20 md:px-8">
           <h1 className="text-3xl font-bold tracking-tight text-foreground mb-2">
             Política de Privacidade
@@ -302,8 +299,7 @@ export default function PrivacidadePage() {
             </p>
           </section>
         </div>
-        <Footer />
-      </main>
-    </PageShell>
+        </div>
+    </SubpageShell>
   );
 }
