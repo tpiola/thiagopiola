@@ -48,7 +48,8 @@ function PostCard({ post, index }: { post: Post; index: number }) {
 
   return (
     <motion.article
-      initial={reduce ? undefined : { opacity: 0, y: 30 }}
+      initial={reduce ? false : { opacity: 0, y: 30 }}
+      animate={reduce ? { opacity: 1, y: 0 } : undefined}
       whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={reduce ? undefined : { delay: index * 0.08, ...spring.soft }}
@@ -125,7 +126,7 @@ export default function BlogPage() {
             <Reveal variant="up" delay={0.06}>
               <h1 className="text-[clamp(2.5rem,7vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
                 {locale === "pt" ? blog.pageTitle : blog.pageTitleEn}
-                <span className="block text-gradient-brand">— Thiago Piola</span>
+                <span className="block text-[var(--brand)]">— Thiago Piola</span>
               </h1>
             </Reveal>
 
@@ -174,7 +175,7 @@ export default function BlogPage() {
               <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--brand)] mb-3">
                 {locale === "pt" ? blog.newsletterSectionLabel : blog.newsletterSectionLabelEn}
               </p>
-              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl text-gradient-brand">
+              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl text-foreground">
                 {locale === "pt" ? blog.ctaTitle : blog.ctaTitleEn}
               </h2>
               <p className="mt-4 text-base text-muted leading-relaxed max-w-lg mx-auto">

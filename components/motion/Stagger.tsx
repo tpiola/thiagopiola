@@ -15,7 +15,17 @@ export function Stagger({ children, className, stagger = 0.08 }: StaggerProps) {
   const reduce = useReducedMotion();
 
   if (reduce) {
-    return <motion.div className={className}>{children}</motion.div>;
+    // Mostra o estado final já no primeiro render (o HTML do servidor vem "hidden").
+    return (
+      <motion.div
+        className={className}
+        initial={false}
+        animate="visible"
+        variants={{ hidden: {}, visible: {} }}
+      >
+        {children}
+      </motion.div>
+    );
   }
 
   return (

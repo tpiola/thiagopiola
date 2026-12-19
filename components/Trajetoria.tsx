@@ -7,14 +7,15 @@ import { Stagger, StaggerItem } from "./motion/Stagger";
 import { SectionLabel } from "./SectionLabel";
 import { useLocale } from "@/lib/i18n";
 
-export function Trajetoria() {
+export function Trajetoria({ asPage = false }: { asPage?: boolean } = {}) {
+  const Heading = asPage ? "h1" : "h2";
   const reduce = useReducedMotion();
   const { locale } = useLocale();
 
   return (
     <section
       id="trajetoria"
-      className="relative overflow-hidden border-b border-border py-24 md:py-36"
+      className={`relative overflow-hidden border-b border-border ${asPage ? "pt-32 pb-24 md:pt-40 md:pb-36" : "py-24 md:py-36"}`}
     >
       <div
         className="pointer-events-none absolute top-0 left-1/2 h-[2px] w-[800px] -translate-x-1/2"
@@ -27,10 +28,10 @@ export function Trajetoria() {
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
         <Reveal className="mb-16 max-w-2xl" variant="up">
-          <SectionLabel index="05">{locale === "pt" ? "Trajetória" : "Career"}</SectionLabel>
-          <h2 className="text-heading-xl mt-4 font-semibold tracking-tight text-foreground text-gradient-brand">
+          <SectionLabel>{locale === "pt" ? "Trajetória" : "Career"}</SectionLabel>
+          <Heading className="text-heading-xl mt-4 font-semibold tracking-tight text-foreground">
             {locale === "pt" ? trajetoria.title : trajetoria.titleEn}
-          </h2>
+          </Heading>
           <div className="divider-brand mt-4 w-24" />
           <p className="mt-5 text-base leading-relaxed text-muted">
             {locale === "pt" ? trajetoria.lead : trajetoria.leadEn}

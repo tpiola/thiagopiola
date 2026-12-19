@@ -29,7 +29,7 @@ export function Logo({
   const prefersReduced = useReducedMotion();
 
   const fadeUp = prefersReduced
-    ? { initial: {}, animate: {} }
+    ? { initial: false as const, animate: { opacity: 1, y: 0 } }
     : {
         initial: { opacity: 0, y: 8 },
         animate: { opacity: 1, y: 0 },
@@ -74,7 +74,7 @@ export function Logo({
       {showCredential && (
         <motion.span
           className="flex min-w-0 flex-col leading-tight"
-          {...(prefersReduced ? {} : { initial: { opacity: 0, x: -6 }, animate: { opacity: 1, x: 0 } })}
+          {...(prefersReduced ? { initial: false as const, animate: { opacity: 1, x: 0 } } : { initial: { opacity: 0, x: -6 }, animate: { opacity: 1, x: 0 } })}
           transition={{ duration: duration.fast, ease: easeLuxury, delay: 0.12 }}
         >
           <span className="whitespace-nowrap overflow-hidden text-ellipsis text-[16px] font-bold tracking-[0.12em] text-foreground uppercase">

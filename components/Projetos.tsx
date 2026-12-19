@@ -15,8 +15,8 @@ export function Projetos() {
     <section id="resultados" className="border-b border-border py-24 md:py-36 overflow-hidden">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal className="max-w-3xl" variant="left">
-          <SectionLabel index="03">{locale === "pt" ? "Resultados" : "Results"}</SectionLabel>
-          <h2 className="mt-4 text-heading-xl font-semibold tracking-tight text-foreground text-gradient-brand">
+          <SectionLabel>{locale === "pt" ? "Resultados" : "Results"}</SectionLabel>
+          <h2 className="mt-4 text-heading-xl font-semibold tracking-tight text-foreground">
             {locale === "pt" ? projetos.title : projetos.titleEn}
           </h2>
           <div className="mt-4 divider-brand w-24" />

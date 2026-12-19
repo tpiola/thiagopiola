@@ -59,9 +59,9 @@ export function Header() {
         <nav className="hidden items-center gap-1 lg:flex" aria-label={t("Principal", "Main navigation")}>
           {nav.map((link) => {
             let label: string = link.label;
-            if (link.href === "#trajetoria") label = navLabel;
+            if (link.href === "/trajetoria") label = navLabel;
             else if (link.href === "/blog") label = navBlog;
-            else if (link.href === "#contato") label = navContato;
+            else if (link.href === "/contato") label = navContato;
             return (
             <a key={link.href} href={link.href}
               className="group relative rounded-md px-3 py-2 font-mono text-[12px] uppercase tracking-wider text-muted transition-all duration-200 hover:text-foreground xl:px-3.5 touch-target">
@@ -118,9 +118,9 @@ export function Header() {
             {/* Links do menu com stagger */}
             {nav.map((link, i) => {
               let label: string = link.label;
-              if (link.href === "#trajetoria") label = navLabel;
+              if (link.href === "/trajetoria") label = navLabel;
               else if (link.href === "/blog") label = navBlog;
-              else if (link.href === "#contato") label = navContato;
+              else if (link.href === "/contato") label = navContato;
               return (
               <motion.a
                 key={link.href}

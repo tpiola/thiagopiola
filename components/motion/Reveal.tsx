@@ -44,7 +44,18 @@ export function Reveal({ children, className, delay = 0, variant = "up" }: Revea
   const reduce = useReducedMotion();
 
   if (reduce) {
-    return <motion.div className={className}>{children}</motion.div>;
+    // Sem animação, mas aplicando o estado final: o HTML do servidor chega com o estado
+    // "hidden" (opacity 0) e, sem isso, o conteúdo ficava invisível para quem usa
+    // "Reduzir movimento".
+    return (
+      <motion.div
+        className={className}
+        initial={false}
+        animate={{ opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" }}
+      >
+        {children}
+      </motion.div>
+    );
   }
 
   return (

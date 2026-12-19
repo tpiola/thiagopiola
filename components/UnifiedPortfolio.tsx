@@ -29,7 +29,7 @@ export function UnifiedPortfolio() {
 
   return (
     <PageShell>
-      <main className="min-h-screen bg-surface text-foreground font-sans selection:bg-[var(--brand)] selection:text-white">
+      <main id="conteudo-principal" className="min-h-screen bg-surface text-foreground font-sans selection:bg-[var(--brand)] selection:text-white">
         <Header />
         
         {/* 1. HERO DE ELITE (UNIFICADO) */}
@@ -150,7 +150,7 @@ export function UnifiedPortfolio() {
                 {locale === "pt" ? "Newsletter" : "Newsletter"}
               </h3>
               <p className="text-sm text-muted leading-relaxed mb-6 max-w-md mx-auto">
-                {locale === "pt" ? "Fique por dentro do que há de mais atual em Saúde e Bem Estar, coloque seu E-mail abaixo." : "Stay up to date with the latest in Health and Wellness, enter your email below."}
+                {locale === "pt" ? "Novidades de saúde e bem-estar, direto no seu e-mail." : "Health and wellness news, straight to your inbox."}
               </p>
             </Reveal>
             <NewsletterForm />

@@ -46,8 +46,6 @@ export const site = {
   tiktok: "https://www.tiktok.com/@tpiola",
   telegram: "https://t.me/m/pGzbdmS2ZWRh",
   reddit: "https://www.reddit.com/user/Mental_Individual641/",
-  badgeNotavel: "✦ Farmacêutico Notável 2025",
-  badgeNotavelEn: "✦ Notable Pharmacist 2025",
 } as const;
 
 export const footerTagline =
@@ -75,9 +73,9 @@ export const socialLinksCommunity = socialLinks.filter((l) =>
   ["Instagram", "Facebook", "TikTok", "Telegram", "Reddit"].includes(l.label));
 
 export const nav = [
-  { href: "#trajetoria", label: "Trajetória", labelEn: "Career" },
+  { href: "/trajetoria", label: "Trajetória", labelEn: "Career" },
   { href: "/blog", label: "Blog", labelEn: "Blog" },
-  { href: "#contato", label: "Contato", labelEn: "Contact" },
+  { href: "/contato", label: "Contato", labelEn: "Contact" },
 ] as const;
 
 /* ═══════════════════════════════════════════
@@ -87,11 +85,11 @@ export const nav = [
 export const hero = {
   tagline: "Farmacêutico CRF/SP 58.519 · Operação técnica e comercial em saúde",
   description:
-    "Farmacêutico com mais de uma década unindo operação hospitalar e drogaria, tecnologia e execução comercial — exclusividade no setor de Saúde mundial.",
+    "Farmacêutico com mais de uma década em operação hospitalar e drogaria: lidero pessoas, conduzo projetos e entrego execução comercial com compliance.",
   titleLine1: "Thiago Biasoli Garcia Piola",
   titleLine2: "Farmacêutico CRF/SP 58.519 · Franca/SP",
   subtitleBefore: "Operação hospitalar e drogaria",
-  subtitleAfter: "Exclusividade no setor de Saúde mundial",
+  subtitleAfter: "Gestão de pessoas, projetos e execução",
   lead:
     "Farmacêutico CRF/SP 58.519 — operação, treinamento, compliance e execução comercial em saúde.",
   ctaWhatsapp: "",
@@ -118,11 +116,11 @@ export const hero = {
 export const heroEn = {
   tagline: "Pharmacist CRF/SP 58.519 · Technical and commercial operations in healthcare",
   description:
-    "Pharmacist with over a decade bridging hospital and drugstore operations, technology and commercial execution — exclusivity in the global Healthcare sector.",
+    "Pharmacist with over a decade in hospital and drugstore operations: I lead people, run projects and deliver compliant commercial execution.",
   titleLine1: "Thiago Biasoli Garcia Piola",
   titleLine2: "Pharmacist CRF/SP 58.519 · Franca/SP",
   subtitleBefore: "Hospital and drugstore operations",
-  subtitleAfter: "Exclusivity in the global Healthcare sector",
+  subtitleAfter: "People, project management and execution",
   lead:
     "Pharmacist CRF/SP 58.519 — operations, training, compliance and commercial execution in healthcare.",
   ctaWhatsapp: "",
@@ -148,7 +146,6 @@ export const heroEn = {
 
 export const provasEntrega = [
   { value: "12+", label: "Anos como RT em grande rede", labelEn: "12+ years as RT in major chain", detail: "Responsável técnico, treinamento, gestão de pessoas e processos, compliance ANVISA e execução comercial", detailEn: "Technical manager, training, people and process management, ANVISA compliance and commercial execution" },
-  { value: "1/14.000", label: "Farmacêutico Notável RD Saúde 2025", labelEn: "Notable Pharmacist RD Saúde 2025", detail: "Finalista entre 14 mil farmacêuticos — Ética, compromisso e lealdade reconhecidos nacionalmente", detailEn: "Finalist among 14,000 pharmacists — Ethics, commitment and loyalty recognized nationwide" },
   { value: "360°", label: "Visão integrada do negócio", labelEn: "Integrated business vision", detail: "Técnica, regulatória e comercial — visão 360° do negócio", detailEn: "Technical, regulatory and commercial — 360° business view" },
   { value: "Ativa", label: "Plataforma Rei das Vendas", labelEn: "Rei das Vendas Platform", detail: "Treinamento comercial proprietário com método e resultado", detailEn: "Proprietary sales training with method and results" },
 ] as const;

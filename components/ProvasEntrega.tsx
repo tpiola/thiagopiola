@@ -21,11 +21,12 @@ export function ProvasEntrega() {
           </p>
         </Reveal>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-3">
           {provasEntrega.map((prova, i) => (
             <motion.div
               key={prova.label}
-              initial={reduce ? undefined : { opacity: 0, y: 24 }}
+              initial={reduce ? false : { opacity: 0, y: 24 }}
+              animate={reduce ? { opacity: 1, y: 0 } : undefined}
               whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ delay: i * 0.08, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}

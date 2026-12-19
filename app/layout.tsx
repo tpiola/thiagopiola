@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { CookieConsent } from "@/components/CookieConsent";
@@ -10,15 +10,15 @@ import { I18nProvider } from "@/lib/i18n";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const geistSans = Geist({
-  subsets: ["latin"],
-  variable: "--font-geist-sans",
+const dmSans = DM_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -189,7 +189,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )) as unknown as React.ReactNode}
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-surface font-sans text-foreground antialiased`}
+        className={`${dmSans.variable} ${jetbrainsMono.variable} bg-surface font-sans text-foreground antialiased`}
       >
         <SkipLink />
         <JsonLd />

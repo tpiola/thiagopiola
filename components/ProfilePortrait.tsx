@@ -36,7 +36,7 @@ export function ProfilePortrait({ className }: ProfilePortraitProps) {
           />
           <Image
             src={PROFILE_SRC}
-            alt={`${site.shortName} — ${locale === "pt" ? "farmacêutico e engenheiro de IA" : "pharmacist and AI engineer"}`}
+            alt={`${site.shortName} — ${locale === "pt" ? "farmacêutico CRF/SP 58.519" : "pharmacist CRF/SP 58.519"}`}
             fill
             className="object-cover object-center"
             priority

@@ -1,13 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 /* BUILDHASH: 5 — sovereign blue palette, zero pink */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: 'Clash Display', var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-display: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
   --color-border: var(--border);
@@ -294,22 +293,13 @@ img, video {
    GRADIENTS
 ═══════════════════════════════════════════ */
 .text-gradient-brand {
-  background: linear-gradient(135deg, var(--brand) 0%, var(--accent) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--brand);
 }
 .dark .text-gradient-brand {
-  background: linear-gradient(135deg, #6aadf0 0%, #0a66c2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #6aadf0;
 }
 .text-gradient-light {
-  background: linear-gradient(135deg, #f0f6ff 0%, #c8deff 60%, #378fe9 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #f0f6ff;
 }
 
 /* ═══════════════════════════════════════════
@@ -377,31 +367,10 @@ img, video {
   100% { background-position: 0% 50%; }
 }
 .text-gradient-animated {
-  background: linear-gradient(
-    135deg,
-    var(--brand) 0%,
-    var(--brand-light) 30%,
-    var(--brand) 60%,
-    var(--brand-light) 100%
-  );
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: text-gradient-shift 6s ease-in-out infinite;
+  color: var(--brand);
 }
 .dark .text-gradient-animated {
-  background: linear-gradient(
-    135deg,
-    #0a66c2 0%,
-    #1a7ad4 30%,
-    #378fe9 60%,
-    #6aadf0 100%
-  );
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #6aadf0;
 }
 
 /* ─── Pulse refinado (badges e destaques sutis) ─── */
@@ -654,10 +623,7 @@ img, video {
    GRID EFFECTS
 ═══════════════════════════════════════════ */
 .grid-lines {
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background: transparent;
 }
 
 /* ═══════════════════════════════════════════
@@ -789,12 +755,12 @@ img, video {
 }
 
 /* === SCROLL 3D SHOWCASE === */
-@keyframes scroll-bounce {
+@keyframes scroll-hint {
   0%, 100% { transform: translateY(0); opacity: 0.6; }
   50% { transform: translateY(6px); opacity: 1; }
 }
 .animate-scroll-bounce {
-  animation: scroll-bounce 2s ease-in-out infinite;
+  animation: scroll-hint 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .arrow-bounce {
@@ -864,10 +830,7 @@ img, video {
 
 /* === GRADIENT TEXT ACCENT === */
 .text-gradient-accent {
-  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-light) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--brand);
 }
 
 /* === GRADIENT BORDER FOOTER === */
@@ -1168,11 +1131,9 @@ footer {
 
 /* Blockquote */
 .article-content blockquote {
-  border-left: 3px solid var(--brand);
-  padding: 1rem 1.5rem;
+  border-left: 2px solid var(--brand);
+  padding: 0.25rem 0 0.25rem 1.25rem;
   margin: 1.5rem 0;
-  background: color-mix(in srgb, var(--brand) 4%, transparent);
-  border-radius: 0 12px 12px 0;
   font-style: italic;
 }
 

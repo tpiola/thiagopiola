@@ -19,6 +19,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date("2026-06-24"),
     },
     {
+      url: `${base}/trajetoria`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      lastModified: new Date("2026-12-18"),
+    },
+    {
+      url: `${base}/contato`,
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+      lastModified: new Date("2026-12-18"),
+    },
+    {
       url: `${base}/privacidade`,
       changeFrequency: "yearly" as const,
       priority: 0.3,
