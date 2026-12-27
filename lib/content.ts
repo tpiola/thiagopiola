@@ -85,7 +85,7 @@ export const nav = [
 export const hero = {
   tagline: "Farmacêutico CRF/SP 58.519 · Operação técnica e comercial em saúde",
   description:
-    "Farmacêutico com mais de uma década em operação hospitalar e drogaria: lidero pessoas, conduzo projetos e entrego execução comercial com compliance.",
+    "Farmacêutico com 12 anos de varejo farmacêutico, com passagem pela farmácia hospitalar como auxiliar (2008–2011): lidero pessoas, conduzo projetos e entrego execução comercial com compliance.",
   titleLine1: "Thiago Biasoli Garcia Piola",
   titleLine2: "Farmacêutico CRF/SP 58.519 · Franca/SP",
   subtitleBefore: "Operação hospitalar e drogaria",
@@ -116,7 +116,7 @@ export const hero = {
 export const heroEn = {
   tagline: "Pharmacist CRF/SP 58.519 · Technical and commercial operations in healthcare",
   description:
-    "Pharmacist with over a decade in hospital and drugstore operations: I lead people, run projects and deliver compliant commercial execution.",
+    "Pharmacist with 12 years in pharmaceutical retail, with an earlier spell in hospital pharmacy as an assistant (2008–2011): I lead people, run projects and deliver compliant commercial execution.",
   titleLine1: "Thiago Biasoli Garcia Piola",
   titleLine2: "Pharmacist CRF/SP 58.519 · Franca/SP",
   subtitleBefore: "Hospital and drugstore operations",
@@ -145,7 +145,7 @@ export const heroEn = {
 } as const;
 
 export const provasEntrega = [
-  { value: "12+", label: "Anos como RT em grande rede", labelEn: "12+ years as RT in major chain", detail: "Responsável técnico, treinamento, gestão de pessoas e processos, compliance ANVISA e execução comercial", detailEn: "Technical manager, training, people and process management, ANVISA compliance and commercial execution" },
+  { value: "12", label: "Anos de varejo farmacêutico", labelEn: "Years in pharmaceutical retail", detail: "Treinamento, gestão de pessoas e processos, compliance ANVISA e execução comercial no varejo farmacêutico", detailEn: "Training, people and process management, ANVISA compliance and commercial execution in pharmaceutical retail" },
   { value: "360°", label: "Visão integrada do negócio", labelEn: "Integrated business vision", detail: "Técnica, regulatória e comercial — visão 360° do negócio", detailEn: "Technical, regulatory and commercial — 360° business view" },
   { value: "Ativa", label: "Plataforma Rei das Vendas", labelEn: "Rei das Vendas Platform", detail: "Projeto de treinamento comercial e conteúdo sobre vendas no varejo farmacêutico", detailEn: "Sales training project and content on pharmaceutical retail sales" },
 ] as const;
