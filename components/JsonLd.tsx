@@ -239,7 +239,7 @@ export function JsonLd() {
             name: "Qual a formação de Thiago Piola?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Thiago Piola é Farmacêutico formado pela UNIFRAN, com registro CRF/SP 58.519. Possui MBA em Gestão Empresarial, MBA em Gestão Estratégica, pós-graduação em Engenharia de IA (em andamento) e certificação GEAR/Google em IA e Agentes Inteligentes. Atua há mais de 12 anos como farmacêutico responsável técnico em grande rede, com foco em gestão de pessoas, projetos e execução comercial.",
+              text: "Thiago Piola é Farmacêutico formado pela UNIFRAN, com registro CRF/SP 58.519. Possui MBA em Gestão Empresarial, MBA em Gestão Estratégica, pós-graduação em Engenharia de IA (em andamento) e certificação GEAR/Google em IA e Agentes Inteligentes. Atua há 12 anos no varejo farmacêutico, com foco em gestão de pessoas, projetos e execução comercial.",
             },
           },
         ],
