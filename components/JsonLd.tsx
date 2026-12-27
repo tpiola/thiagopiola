@@ -223,7 +223,7 @@ export function JsonLd() {
             name: "O que é o programa Rei das Vendas?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "Rei das Vendas é uma plataforma de treinamento comercial proprietária, criada por Thiago Piola, focada em metodologia de vendas consultivas para o setor farmacêutico. Combina técnicas de PNL, neuromarketing e estratégia comercial com resultados mensuráveis.",
+              text: "Rei das Vendas é um projeto de treinamento comercial criado por Thiago Piola, focado em vendas consultivas para o setor farmacêutico.",
             },
           },
           {

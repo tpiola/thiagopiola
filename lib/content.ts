@@ -106,7 +106,7 @@ export const hero = {
   menuCloseLabel: "Fechar menu",
   menuOpenLabel: "Abrir menu",
   menuLinkedinLabel: "Ver perfil no LinkedIn",
-  menuMicroCopy: "CRF/SP 58.519 · Resposta em até 2h",
+  menuMicroCopy: "CRF/SP 58.519 · Franca/SP",
   ariaHero: "Hero principal",
   ariaNav: "Principal",
   linkedinAria: "LinkedIn",
@@ -137,7 +137,7 @@ export const heroEn = {
   menuCloseLabel: "Close menu",
   menuOpenLabel: "Open menu",
   menuLinkedinLabel: "View LinkedIn profile",
-  menuMicroCopy: "CRF/SP 58.519 · Response within 2h",
+  menuMicroCopy: "CRF/SP 58.519 · Franca/SP, Brazil",
   ariaHero: "Main hero",
   ariaNav: "Main navigation",
   linkedinAria: "LinkedIn",
@@ -147,7 +147,7 @@ export const heroEn = {
 export const provasEntrega = [
   { value: "12+", label: "Anos como RT em grande rede", labelEn: "12+ years as RT in major chain", detail: "Responsável técnico, treinamento, gestão de pessoas e processos, compliance ANVISA e execução comercial", detailEn: "Technical manager, training, people and process management, ANVISA compliance and commercial execution" },
   { value: "360°", label: "Visão integrada do negócio", labelEn: "Integrated business vision", detail: "Técnica, regulatória e comercial — visão 360° do negócio", detailEn: "Technical, regulatory and commercial — 360° business view" },
-  { value: "Ativa", label: "Plataforma Rei das Vendas", labelEn: "Rei das Vendas Platform", detail: "Treinamento comercial proprietário com método e resultado", detailEn: "Proprietary sales training with method and results" },
+  { value: "Ativa", label: "Plataforma Rei das Vendas", labelEn: "Rei das Vendas Platform", detail: "Projeto de treinamento comercial e conteúdo sobre vendas no varejo farmacêutico", detailEn: "Sales training project and content on pharmaceutical retail sales" },
 ] as const;
 
 export const trustBar = [
@@ -156,13 +156,13 @@ export const trustBar = [
 ] as const;
 
 export const projetos = {
-  title: "Projetos em produção com impacto real.",
-  titleEn: "Production projects with real impact.",
-  lead: "Soluções em operação que combinam estratégia comercial, tecnologia e governança operacional.",
-  leadEn: "Operational solutions combining commercial strategy, technology and operational governance.",
+  title: "Projetos.",
+  titleEn: "Projects.",
+  lead: "Projetos que combinam experiência comercial em saúde, tecnologia e operação farmacêutica.",
+  leadEn: "Projects combining commercial healthcare experience, technology and pharmaceutical operations.",
   items: [
-    { title: "Automação de qualificação B2B", titleEn: "B2B Qualification Automation", problem: "Leads sem triagem consistente entre canais.", problemEn: "Leads without consistent screening across channels.", result: "Fluxos n8n + CRM com LLM — triagem automática, zero retrabalho.", resultEn: "n8n + CRM with LLM flows — automatic screening, zero rework.", stack: ["n8n", "LLM", "CRM"], href: "https://thiagopiola.notion.site/" },
-    { title: "Agentes inteligentes (GEAR/Google)", titleEn: "Intelligent Agents (GEAR/Google)", problem: "Operação repetitiva consumindo tempo de gestão.", problemEn: "Repetitive operations consuming management time.", result: "Arquitetura Sprint/Scrum — atendimento escalável com IA.", resultEn: "Sprint/Scrum architecture — scalable AI-powered service.", stack: ["Google AI", "Agents", "Scrum"], href: "https://me.developers.google.com/u/105476544026751993130" },
+    { title: "Automação de qualificação B2B", titleEn: "B2B Qualification Automation", problem: "Leads sem triagem consistente entre canais.", problemEn: "Leads without consistent screening across channels.", result: "Protótipo de fluxos n8n + CRM com LLM para triagem de leads.", resultEn: "Prototype of n8n + CRM flows with LLM for lead screening.", stack: ["n8n", "LLM", "CRM"], href: "https://thiagopiola.notion.site/" },
+    { title: "Agentes inteligentes (GEAR/Google)", titleEn: "Intelligent Agents (GEAR/Google)", problem: "Operação repetitiva consumindo tempo de gestão.", problemEn: "Repetitive operations consuming management time.", result: "Estudos e experimentos com agentes de IA aplicados a rotinas de atendimento.", resultEn: "Studies and experiments with AI agents applied to service routines.", stack: ["Google AI", "Agents", "Scrum"], href: "https://me.developers.google.com/u/105476544026751993130" },
     { title: "Rei das Vendas", titleEn: "Rei das Vendas", problem: "Equipes sem método de conversão estruturado.", problemEn: "Teams without a structured conversion method.", result: "Plataforma de treinamento comercial para o setor farmacêutico.", resultEn: "Sales training platform for the pharmaceutical sector.", stack: ["Training", "Sales", "Pharma"], href: "https://reidasvendas.com.br" },
   ],
 } as const;
@@ -170,8 +170,8 @@ export const projetos = {
 export const trajetoria = {
   title: "Trajetória",
   titleEn: "Career Journey",
-  lead: "Experiência verificável em ambientes de alta exigência. Resultado, segurança regulatória e crescimento sustentável.",
-  leadEn: "Verifiable experience in high-demand environments. Results, regulatory safety and sustainable growth.",
+  lead: "Experiência em operação farmacêutica, hospitalar e varejo de saúde, com compliance regulatório.",
+  leadEn: "Experience in pharmaceutical, hospital and health retail operations, with regulatory compliance.",
   career: [
     { company: "Operação Farmacêutica e Varejo de Saúde", companyEn: "Pharmaceutical Operations & Health Retail", period: "Atual", periodEn: "Current", role: "Farmacêutico RT", roleEn: "Pharmacist RT", desc: "Experiência em atendimento farmacêutico, orientação, vendas consultivas, indicadores e treinamento de equipes.", descEn: "Experience in pharmaceutical care, counseling, consultative sales, KPIs and team training.", impacts: ["Treinamento de equipe com compliance CRF/SP e foco em resultado comercial"], impactsEn: ["Team training with CRF/SP compliance and focus on commercial results"] },
     { company: "Drogaria Americana", companyEn: "Drogaria Americana", period: "2013–2014", periodEn: "2013–2014", role: "Farmacêutico RT", roleEn: "Pharmacist RT", desc: "Operação, atendimento e gestão de rotina técnica", descEn: "Operations, customer service and technical routine management", impacts: ["Gestão de rotina técnica e indicadores operacionais", "Atendimento e dispensação com conformidade regulatória"], impactsEn: ["Technical routine management and operational KPIs", "Customer service and dispensing with regulatory compliance"] },
@@ -196,7 +196,7 @@ export const trajetoriaCards = [
   "Comunicação técnica com clareza — treinamento e desenvolvimento de equipes",
   "Vivência de campo — leitura de rotina e necessidades reais",
   "Disciplina regulatória — compliance e boas práticas",
-  "Treinamento e desenvolvimento — método comercial proprietário",
+  "Treinamento e desenvolvimento de equipes",
   "Indicadores e leitura operacional — dados para tomada de decisão",
   "Tecnologia aplicada à produtividade — IA, n8n, automação",
 ] as const;
@@ -229,8 +229,8 @@ export const newsletter = {
   ctaEn: "Subscribe",
   sending: "Enviando…",
   sendingEn: "Sending…",
-  successTitle: "Obrigado por assinar! 🎉",
-  successTitleEn: "Thanks for subscribing! 🎉",
+  successTitle: "Obrigado por assinar!",
+  successTitleEn: "Thanks for subscribing!",
   successDesc: "Você receberá os próximos conteúdos no seu email.",
   successDescEn: "You'll receive upcoming content in your inbox.",
   errorMsg: "Ocorreu um erro ao enviar. Tente novamente mais tarde.",
@@ -274,8 +274,8 @@ export const blog = {
   /* Manifesto */
   manifestoQuote: "\"A tecnologia acelera processos, mas o Judgment Layer humano é o que valida o compliance e a conversão no ponto de venda.\"",
   manifestoQuoteEn: "\"Technology accelerates processes, but the human Judgment Layer is what validates compliance and conversion at the point of sale.\"",
-  manifestoDesc: "Minha abordagem une a precisão de dados da Engenharia de IA com a intuição científica de anos em campo. Eu elimino o ponto cego entre a diretriz da diretoria e o resultado no faturamento da filial.",
-  manifestoDescEn: "My approach combines the data precision of AI Engineering with the scientific intuition of years in the field. I eliminate the blind spot between boardroom directives and branch revenue results.",
+  manifestoDesc: "Minha abordagem une dados, tecnologia e experiência de campo na operação farmacêutica.",
+  manifestoDescEn: "My approach combines data, technology and field experience in pharmaceutical operations.",
   /* Projetos section labels */
   projectChallenge: "Desafio",
   projectChallengeEn: "Challenge",

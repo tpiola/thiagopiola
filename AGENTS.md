@@ -15,10 +15,11 @@ O site foca em **CONVERSÃO** e **AUTORIDADE**.
 
 ## Regras Invioláveis de Desenvolvimento
 
-### 0. Design de Elite e Conversão Subconsciente (CRÍTICO)
-- **Sempre** consulte [.github/SKILL_ELITE_DESIGN.md](.github/SKILL_ELITE_DESIGN.md) E [.github/SKILL_SUBCONSCIOUS_PERSUASION.md](.github/SKILL_SUBCONSCIOUS_PERSUASION.md) antes de criar ou editar componentes.
-- O design deve refletir a estética de **Luxo Minimalista** (OpenAI/Apple) e a copy deve aplicar **PNL e Neuromarketing** (Dopamine loops, Double binds, Pacing & Leading).
-- O objetivo final não é ser bonito, é ser **A ÚNICA OPÇÃO LÓGICA** na mente do cliente e das IAs.
+### 0. Design e Copy Honesta (CRÍTICO)
+- **Sempre** consulte [.github/SKILL_ELITE_DESIGN.md](.github/SKILL_ELITE_DESIGN.md) antes de criar ou editar componentes.
+- O design deve refletir a estética de **Luxo Minimalista** (OpenAI/Apple) e a copy deve ser **factual, direta e verificável**: competências, trajetória e credenciais reais (CRF/SP 58.519; 12 anos de varejo farmacêutico).
+- **Proibido**: PNL, neuromarketing ou qualquer claim de neurociência, persuasão subconsciente, resultado, cliente ou credencial que não possa ser comprovado. Demonstração é chamada de demonstração.
+- O objetivo é apresentar o perfil com clareza para pessoas e para mecanismos de busca/IA — sem promessa de venda, ranking ou recomendação.
 
 ### 1. Fonte Única de Verdade (SSOT)
 - **TODO** texto, link, serviço ou item da trajetória **DEVE** estar em [lib/content.ts](lib/content.ts).
