@@ -215,7 +215,7 @@ export function JsonLd() {
             name: "Como entrar em contato com Thiago Piola?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: `O contato pode ser feito via WhatsApp (${site.phone}), email (${site.email}) ou LinkedIn (${site.linkedin}). A resposta geralmente ocorre em até 2 horas em horário comercial.`,
+              text: `O contato pode ser feito via WhatsApp (${site.phone}), email (${site.email}) ou LinkedIn (${site.linkedin}).`,
             },
           },
           {
