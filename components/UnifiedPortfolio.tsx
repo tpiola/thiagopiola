@@ -21,6 +21,7 @@ import { FloatingCta } from "./FloatingCta";
 import { ScrollToTop } from "./ScrollToTop";
 import { useLocale } from "@/lib/i18n";
 import { NewsletterForm } from "./NewsletterForm";
+import { LeadForm } from "./LeadForm";
 import { Card3DTilt } from "./effects/Card3DTilt";
 
 
@@ -34,6 +35,25 @@ export function UnifiedPortfolio() {
         
         {/* 1. HERO DE ELITE (UNIFICADO) */}
         <Hero sectionType="unified" />
+
+        {/* 1b. CONTATO RÁPIDO — nome + e-mail + WhatsApp (LGPD), via /api/lead */}
+        <section id="contato" className="relative border-b border-border bg-surface py-20 md:py-24" aria-label={locale === "pt" ? "Contato rápido" : "Quick contact"}>
+          <div className="relative mx-auto max-w-5xl px-5 md:px-8">
+            <Reveal variant="fade">
+              <div className="text-center mb-10">
+                <h2 className="text-2xl md:text-3xl font-semibold leading-snug text-foreground balance mb-4">
+                  {locale === "pt" ? "Prefere que eu chame você?" : "Prefer that I reach out to you?"}
+                </h2>
+                <p className="text-muted leading-relaxed max-w-2xl mx-auto">
+                  {locale === "pt"
+                    ? "Deixe nome, e-mail e WhatsApp. Respondo pessoalmente — sem automação de vendas e sem compromisso."
+                    : "Leave your name, email and WhatsApp. I reply personally — no sales automation, no strings attached."}
+                </p>
+              </div>
+            </Reveal>
+            <LeadForm />
+          </div>
+        </section>
 
         {/* 2. PROVAS DE ENTREGA (AUTORIDADE RÁPIDA) */}
         <ProvasEntrega />

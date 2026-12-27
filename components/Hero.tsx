@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { MessageCircle, TrendingUp, ShieldCheck } from "lucide-react";
+import { Mail, MessageCircle, TrendingUp, ShieldCheck } from "lucide-react";
 import { duration, easeLuxury, easeOutExpo } from "@/lib/motion";
 import { hero, heroEn, site } from "@/lib/content";
 import { trackCta } from "@/lib/analytics";
@@ -133,6 +133,12 @@ export function Hero({ sectionType = "default" }: HeroProps) {
               aria-label={locale === "pt" ? "Contato via WhatsApp" : "Contact via WhatsApp"}>
               <MessageCircle className="relative h-5 w-5" aria-hidden />
               <span className="relative">WhatsApp</span>
+            </MagneticLink>
+            <MagneticLink href="#contato"
+              className="btn-secondary group relative overflow-hidden border-glow text-lg"
+              aria-label={locale === "pt" ? "Pedir contato pelo formulário" : "Request contact via form"}>
+              <Mail className="relative h-5 w-5" aria-hidden />
+              <span className="relative">{locale === "pt" ? "Pedir contato" : "Request contact"}</span>
             </MagneticLink>
           </motion.div>
 
