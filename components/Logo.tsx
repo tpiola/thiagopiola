@@ -77,10 +77,10 @@ export function Logo({
           {...(prefersReduced ? { initial: false as const, animate: { opacity: 1, x: 0 } } : { initial: { opacity: 0, x: -6 }, animate: { opacity: 1, x: 0 } })}
           transition={{ duration: duration.fast, ease: easeLuxury, delay: 0.12 }}
         >
-          <span className="whitespace-nowrap overflow-hidden text-ellipsis text-[16px] font-bold tracking-[0.12em] text-foreground uppercase">
+          <span className="whitespace-nowrap overflow-hidden text-ellipsis text-[16px] font-bold tracking-[0.12em] text-foreground uppercase max-[359px]:text-[13px] max-[359px]:tracking-[0.06em]">
             {site.shortName}
           </span>
-          <span className="text-[12px] text-muted tracking-wider font-mono">
+          <span className="text-[12px] text-muted tracking-wider font-mono max-[359px]:hidden">
             {site.credential}
           </span>
         </motion.span>

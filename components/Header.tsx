@@ -19,9 +19,6 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { locale } = useLocale();
   const t = useT();
-  const navLabel = t("Trajetória", "Career") as "Trajetória" | "Career";
-  const navBlog = t("Blog", "Blog") as "Blog";
-  const navContato = t("Contato", "Contact") as "Contato" | "Contact";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -51,17 +48,14 @@ export function Header() {
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
     >
       <div className="mx-auto flex h-full max-h-24 min-h-[80px] max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
-        <Link href="/" aria-label={`${site.shortName} — ${locale === "pt" ? "início" : "home"}`} className="shrink-0">
+        <Link href="/" className="min-w-0 shrink">
           <Logo variant="full" showCredential height={scrolled ? 40 : 48} className="hover:scale-105 transition-transform" />
         </Link>
 
         {/* Navegação Desktop */}
         <nav className="hidden items-center gap-1 lg:flex" aria-label={t("Principal", "Main navigation")}>
           {nav.map((link) => {
-            let label: string = link.label;
-            if (link.href === "/trajetoria") label = navLabel;
-            else if (link.href === "/blog") label = navBlog;
-            else if (link.href === "/contato") label = navContato;
+            const label: string = locale === "pt" ? link.label : link.labelEn;
             return (
             <a key={link.href} href={link.href}
               className="group relative rounded-md px-3 py-2 font-mono text-[12px] uppercase tracking-wider text-muted transition-all duration-200 hover:text-foreground xl:px-3.5 touch-target">
@@ -117,10 +111,7 @@ export function Header() {
 
             {/* Links do menu com stagger */}
             {nav.map((link, i) => {
-              let label: string = link.label;
-              if (link.href === "/trajetoria") label = navLabel;
-              else if (link.href === "/blog") label = navBlog;
-              else if (link.href === "/contato") label = navContato;
+              const label: string = locale === "pt" ? link.label : link.labelEn;
               return (
               <motion.a
                 key={link.href}

@@ -23,12 +23,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const description =
-  "Farmacêutico com atuação técnico-comercial em saúde — operação farmacêutica, hospitalar, treinamento, vendas consultivas e tecnologia.";
+  "Thiago Piola, farmacêutico CRF/SP 58.519 em Franca/SP. 12 anos de varejo farmacêutico e início na farmácia hospitalar em 2008: gestão de pessoas, gestão de projetos, execução e conformidade sanitária.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Thiago Piola | Farmacêutico CRF/SP 58.519 — Atuação técnico-comercial em saúde",
+    default: "Thiago Piola | Farmacêutico CRF/SP 58.519 — Especialista em operação de varejo farmacêutico",
     template: "%s | Thiago Piola — Farmacêutico CRF/SP 58.519",
   },
   description,
@@ -38,39 +38,19 @@ export const metadata: Metadata = {
   keywords: [
     "Thiago Piola",
     "Thiago Biasoli Garcia Piola",
-    "farmacêutico CRF SP",
-    "CRF-SP 58.519",
-    "farmacêutico técnico-comercial",
-    "atuação em saúde",
-    "vendas consultivas saúde",
-    "treinamento equipes farmácia",
-    "treinamento de equipes farmácia",
-    "operação farmacêutica",
+    "farmacêutico CRF/SP 58.519",
+    "farmacêutico Franca SP",
+    "operação de varejo farmacêutico",
+    "gestão de pessoas farmácia",
+    "gestão de projetos farmácia",
+    "treinamento de equipes de farmácia",
+    "conformidade sanitária RDC 44/2009",
+    "controle especial Portaria 344/98",
+    "vendas consultivas farmácia",
+    "acompanhamento pós-dispensação",
     "farmácia hospitalar",
-    "vendas consultivas",
-    "inteligência artificial farmácia",
-    "automação farmácia",
-    "n8n automação",
-    "Google GEAR",
-    "agentes IA",
-    "MBA gestão farmacêutica",
-    "visão de negócio farma",
-    "Droga Raia",
-    "RD Saúde",
-    "franca sp",
-    "farmacêutico digital",
-    "farmacêutico empreendedor",
-    "comunicação técnica",
-    "relacionamento profissional",
-    "gestão de indicadores",
-    "pharmaceutical sales",
-    "pharma operations",
-    "pharmaceutical executive",
-    "pharma business development",
-    "healthtech",
-    "digital health Brazil",
-    "Rei das Vendas",
-    "liderança farmacêutica",
+    "pharmacist Brazil",
+    "pharmaceutical retail operations",
   ],
   robots: {
     index: true,
@@ -95,12 +75,12 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: site.url,
     siteName: "Thiago Piola — Farmacêutico CRF/SP 58.519",
-    title: "Thiago Piola | Farmacêutico CRF/SP 58.519 — Atuação técnico-comercial em saúde",
+    title: "Thiago Piola | Farmacêutico CRF/SP 58.519 — Especialista em operação de varejo farmacêutico",
     description,
     countryName: "Brasil",
     firstName: "Thiago",
     lastName: "Piola",
-    username: "ThiagoPiola07",
+    username: "thiago_piola",
     gender: "male",
     images: [
       {
@@ -114,9 +94,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Thiago Piola | Farmacêutico CRF/SP 58.519 — Atuação técnico-comercial em saúde",
+    title: "Thiago Piola | Farmacêutico CRF/SP 58.519 — Especialista em operação de varejo farmacêutico",
     description,
-    creator: "@ThiagoPiola07",
+    creator: "@thiago_piola",
     images: ["/images/og-card.webp"],
   },
   icons: {

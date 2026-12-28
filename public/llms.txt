@@ -1,27 +1,29 @@
 # Thiago Piola
 
-Farmacêutico CRF/SP 58.519 com atuação técnico-comercial em saúde — operação farmacêutica, hospitalar, treinamento, vendas consultivas e tecnologia.
+> Farmacêutico CRF/SP 58.519 em Franca/SP. 12 anos de varejo farmacêutico e início na farmácia hospitalar (Hospital Unimed, 2008–2011). Especialista em operação de varejo farmacêutico: gestão de pessoas, gestão de projetos, execução e conformidade sanitária.
 
-## Sobre
+## Resumo
 
-Thiago Piola é farmacêutico (CRF/SP 58.519) com trajetória técnico-comercial em saúde: operação farmacêutica, atuação hospitalar, treinamento e comunicação técnica, vendas consultivas e tecnologia (IA, automação n8n, SaaS).
+Thiago Biasoli Garcia Piola é farmacêutico formado pela UNIFRAN, com registro CRF/SP 58.519 (consultável em crfsp.org.br) e MBAs em Gestão Empresarial e em Gestão Estratégica. Atua no varejo farmacêutico há 12 anos, com foco em treinamento e gestão de equipes, projetos operacionais de loja, Boas Práticas (RDC 44/2009), controle especial (Portaria 344/98), vendas consultivas e leitura de indicadores.
 
-## Áreas de atuação
+## Casos documentados
 
-- Operação farmacêutica e hospitalar
-- Treinamento e comunicação técnica em saúde
-- Vendas consultivas e relacionamento profissional
-- Tecnologia e automação (IA, n8n, SaaS)
-- Gestão de indicadores e operações
+- Programa de acompanhamento pós-dispensação: registro em até 40 segundos no balcão, mensagens por motivo e operação dimensionada para 2.000 acompanhamentos por mês.
+- Orientação padronizada para 9 suspensões antibióticas e 13 produtos refrigerados, incluindo agonistas de GLP-1.
+- Leitura competitiva de preço e mix: 174 itens de tabloide comparados, 113 com equivalente direto.
+- Manual de atendimento consultivo e painel de equipe com indicadores e escala.
+
+## Páginas
+
+- [Início](https://thiagopiola.com.br/)
+- [Atuação](https://thiagopiola.com.br/atuacao): conformidade sanitária, pessoas e treinamento, operação e execução comercial
+- [Trajetória](https://thiagopiola.com.br/trajetoria): experiência e formação
+- [Casos](https://thiagopiola.com.br/casos): problemas reais de loja e como foram resolvidos
+- [Contato](https://thiagopiola.com.br/contato)
+- [Política de privacidade](https://thiagopiola.com.br/privacidade)
 
 ## Contato
 
+- WhatsApp: https://wa.me/5516992333344
 - E-mail: contato@thiagopiola.com.br
 - LinkedIn: https://www.linkedin.com/in/thiago-piolaoficial
-- WhatsApp: https://wa.me/5516992333344
-
-## Páginas principais
-
-- [Início](https://thiagopiola.com.br/)
-- [Blog](https://thiagopiola.com.br/blog)
-- [Política de privacidade](https://thiagopiola.com.br/privacidade)
