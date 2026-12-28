@@ -9,8 +9,22 @@ import { useLocale } from "@/lib/i18n";
 
 export function Trajetoria({ asPage = false }: { asPage?: boolean } = {}) {
   const Heading = asPage ? "h1" : "h2";
+  const Sub = asPage ? "h2" : "h3";
   const reduce = useReducedMotion();
   const { locale } = useLocale();
+  // Na página própria o título é o LCP: aparece já no HTML, sem esperar animação.
+  const intro = (
+    <>
+          <SectionLabel>{locale === "pt" ? "Trajetória" : "Career"}</SectionLabel>
+          <Heading className="text-heading-xl mt-4 font-semibold tracking-tight text-foreground">
+            {locale === "pt" ? trajetoria.title : trajetoria.titleEn}
+          </Heading>
+          <div className="divider-brand mt-4 w-24" />
+          <p className="mt-5 text-base leading-relaxed text-muted">
+            {locale === "pt" ? trajetoria.lead : trajetoria.leadEn}
+          </p>
+    </>
+  );
 
   return (
     <section
@@ -27,23 +41,20 @@ export function Trajetoria({ asPage = false }: { asPage?: boolean } = {}) {
       />
 
       <div className="relative mx-auto max-w-6xl px-5 md:px-8">
-        <Reveal className="mb-16 max-w-2xl" variant="up">
-          <SectionLabel>{locale === "pt" ? "Trajetória" : "Career"}</SectionLabel>
-          <Heading className="text-heading-xl mt-4 font-semibold tracking-tight text-foreground">
-            {locale === "pt" ? trajetoria.title : trajetoria.titleEn}
-          </Heading>
-          <div className="divider-brand mt-4 w-24" />
-          <p className="mt-5 text-base leading-relaxed text-muted">
-            {locale === "pt" ? trajetoria.lead : trajetoria.leadEn}
-          </p>
-        </Reveal>
+        {asPage ? (
+          <div className="mb-16 max-w-2xl">{intro}</div>
+        ) : (
+          <Reveal className="mb-16 max-w-2xl" variant="up">
+            {intro}
+          </Reveal>
+        )}
 
         <div className="grid gap-6 lg:grid-cols-2">
           <Reveal variant="left">
             <div className="h-full border border-border bg-surface-elevated p-6 md:p-8">
-              <h3 className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted">
+              <Sub className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted">
                 {locale === "pt" ? "Experiência" : "Experience"}
-              </h3>
+              </Sub>
               <Stagger className="mt-8 space-y-0" stagger={0.08}>
                 {trajetoria.career.map((job) => {
                   const impacts: readonly string[] =
@@ -92,9 +103,9 @@ export function Trajetoria({ asPage = false }: { asPage?: boolean } = {}) {
 
           <Reveal variant="right" delay={0.1}>
             <div className="h-full border border-border bg-surface-elevated p-6 md:p-8">
-              <h3 className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted">
+              <Sub className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted">
                 {locale === "pt" ? "Formação" : "Education"}
-              </h3>
+              </Sub>
               <Stagger className="mt-8 space-y-2" stagger={0.06}>
                 {trajetoria.education.map((item) => (
                   <StaggerItem key={item.course}>

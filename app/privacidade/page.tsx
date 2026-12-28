@@ -39,7 +39,7 @@ export default function PrivacidadePage() {
             Política de Privacidade
           </h1>
           <p className="text-sm text-muted mb-10">
-            Última atualização: junho de 2026
+            Última atualização: dezembro de 2026
           </p>
 
           <section className="mb-10">
@@ -75,9 +75,10 @@ export default function PrivacidadePage() {
                 (Google Analytics, Vercel Analytics).
               </li>
               <li>
-                <strong>Dados fornecidos voluntariamente:</strong> nome e
-                endereço de e-mail quando você preenche o formulário de
-                newsletter ou entra em contato através do site.
+                <strong>Dados fornecidos voluntariamente:</strong> nome,
+                e-mail e WhatsApp quando você preenche o formulário de contato,
+                e o conteúdo da mensagem quando você escreve por WhatsApp ou
+                e-mail. O site não tem newsletter.
               </li>
               <li>
                 <strong>Cookies e tecnologias similares:</strong> utilizamos
@@ -96,7 +97,7 @@ export default function PrivacidadePage() {
               Seus dados são utilizados para as seguintes finalidades:
             </p>
             <ul className="list-disc pl-6 text-muted leading-relaxed space-y-2">
-              <li>Envio de newsletter e conteúdos informativos (mediante consentimento).</li>
+              <li>Responder ao contato que você iniciou (mediante consentimento).</li>
               <li>Melhoria da experiência de navegação e personalização de conteúdo.</li>
               <li>Análise de audiência e desempenho do site.</li>
               <li>Resposta a solicitações feitas através dos canais de contato.</li>
@@ -114,8 +115,8 @@ export default function PrivacidadePage() {
             </p>
             <ul className="list-disc pl-6 text-muted leading-relaxed space-y-2">
               <li>
-                <strong>Consentimento (art. 7º, I):</strong> para envio de
-                newsletter e comunicações de marketing.
+                <strong>Consentimento (art. 7º, I):</strong> para responder ao
+                contato que você pede pelo formulário, WhatsApp ou e-mail.
               </li>
               <li>
                 <strong>Legítimo interesse (art. 7º, IX):</strong> para análises
@@ -148,7 +149,7 @@ export default function PrivacidadePage() {
               </li>
               <li>
                 <strong>Plataformas de automação:</strong> Make (para
-                processamento de inscrições na newsletter).
+                encaminhar os pedidos do formulário de contato).
               </li>
             </ul>
             <p className="text-muted leading-relaxed mt-4">
@@ -248,8 +249,8 @@ export default function PrivacidadePage() {
             <p className="text-muted leading-relaxed">
               Mantemos seus dados pessoais apenas pelo período necessário para
               cumprir as finalidades descritas nesta política ou para atender
-              obrigações legais. Dados de newsletter são mantidos enquanto você
-              permanecer inscrito. Ao revogar o consentimento ou solicitar a
+              obrigações legais. Pedidos de contato são mantidos apenas enquanto
+              forem necessários para a conversa. Ao revogar o consentimento ou solicitar a
               exclusão, seus dados serão removidos em até 30 dias, salvo
               exigência legal de retenção.
             </p>

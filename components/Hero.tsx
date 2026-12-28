@@ -2,17 +2,15 @@
 
 import { useCallback } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Mail, MessageCircle, TrendingUp, ShieldCheck } from "lucide-react";
+import { ArrowRight, MessageCircle, ShieldCheck } from "lucide-react";
 import { duration, easeLuxury, easeOutExpo } from "@/lib/motion";
 import { hero, heroEn, site } from "@/lib/content";
 import { trackCta } from "@/lib/analytics";
 import { HeroAmbience } from "./motion/HeroAmbience";
 import { MagneticLink } from "./motion/MagneticLink";
-import { Reveal } from "./motion/Reveal";
 import { ProfilePortrait } from "./ProfilePortrait";
 import { LinkedinIcon } from "./SocialIcons";
 import { useLocale } from "@/lib/i18n";
-import { Floating3DShapes, Floating3DShapesLazy } from "./effects/Floating3DShapes";
 
 interface HeroProps {
   sectionType?: "default" | "unified";
@@ -43,8 +41,6 @@ export function Hero({ sectionType = "default" }: HeroProps) {
       aria-label={locale === "pt" ? "Hero principal" : "Main hero"}
     >
       <HeroAmbience />
-      <Floating3DShapes />
-      <Floating3DShapesLazy />
 
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-[60vh] opacity-30 dark:opacity-20"
@@ -70,43 +66,45 @@ export function Hero({ sectionType = "default" }: HeroProps) {
               <span>{site.credential} &middot; {site.location}</span>
             </motion.div>
           </div>
-          <motion.h1
-            className="text-[clamp(2.2rem,7vw,4.5rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-foreground"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={reduce ? undefined : { opacity: 1 }}
-            transition={{ delay: 0.12, duration: 0.7, ease: easeLuxury }}
-          >
+          <h1 className="text-[clamp(2.2rem,7vw,4.5rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-foreground">
             <motion.span
               className="block"
-              initial={reduce ? false : { opacity: 0, y: 50, filter: "blur(12px)" }}
-              animate={reduce ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
+              initial={reduce ? false : { y: 24, filter: "blur(8px)" }}
+              animate={reduce ? undefined : { y: 0, filter: "blur(0px)" }}
               transition={{ delay: 0.15, duration: duration.slow, ease: easeLuxury }}
             >
               Thiago Biasoli Garcia Piola
             </motion.span>
-          </motion.h1>
+          </h1>
 
-          <motion.div
-            className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2"
+          <motion.p
+            className="mt-6 text-[clamp(1.35rem,2.6vw,1.9rem)] font-semibold leading-snug tracking-tight text-foreground"
             initial={reduce ? false : { opacity: 0, y: 20 }}
             animate={reduce ? undefined : { opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.6, ease: easeOutExpo }}
+            transition={{ delay: 0.3, duration: 0.6, ease: easeOutExpo }}
           >
-            <span className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-foreground md:text-xl">
-              <ShieldCheck className="h-5 w-5 text-[var(--brand)]" aria-hidden />
-              {copy.subtitleBefore}
-            </span>
-            <span className="hidden h-5 w-px bg-border sm:block" aria-hidden />
-            <span className="inline-flex items-center gap-2 text-lg font-bold tracking-tight text-foreground md:text-xl">
-              <TrendingUp className="h-5 w-5 text-[var(--brand)]" aria-hidden />
-              {copy.subtitleAfter}
-            </span>
-          </motion.div>
+            {copy.statement}
+          </motion.p>
+
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label={locale === "pt" ? "Competências centrais" : "Core skills"}>
+            {copy.pillars.map((p, i) => (
+              <motion.li
+                key={p}
+                initial={reduce ? false : { opacity: 0, y: 12 }}
+                animate={reduce ? undefined : { opacity: 1, y: 0 }}
+                transition={{ delay: 0.38 + i * 0.06, duration: 0.5, ease: easeOutExpo }}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--brand)]/25 bg-[color-mix(in_srgb,var(--brand)_8%,transparent)] px-3.5 py-1.5 text-[14px] font-medium text-foreground"
+              >
+                <ShieldCheck className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden />
+                {p}
+              </motion.li>
+            ))}
+          </ul>
 
           <motion.div
             className="mt-6 max-w-2xl !px-0"
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            animate={reduce ? undefined : { opacity: 1, y: 0 }}
+            initial={reduce ? false : { y: 16 }}
+            animate={reduce ? undefined : { y: 0 }}
             transition={{ delay: 0.42, duration: 0.6, ease: easeOutExpo }}
           >
             <p className="text-[16px] leading-relaxed text-muted md:text-[18px]">
@@ -121,53 +119,30 @@ export function Hero({ sectionType = "default" }: HeroProps) {
             animate={reduce ? undefined : { opacity: 1, y: 0 }}
             transition={{ delay: 0.55, duration: 0.6, ease: easeOutExpo }}
           >
-            <MagneticLink href={site.linkedin} target="_blank" rel="noopener noreferrer"
-              className="btn-primary group relative overflow-hidden text-lg px-7 py-4" onClick={() => trackCta("cta_linkedin_click")}>
-              <span className="gradient-shift pointer-events-none absolute inset-0 opacity-20" aria-hidden />
-              <LinkedinIcon className="relative h-5 w-5" aria-hidden />
-              <span className="relative">{copy.ctaPrincipal}</span>
-            </MagneticLink>
             <MagneticLink href={site.whatsapp} target="_blank" rel="noopener noreferrer"
-              className="btn-secondary group relative overflow-hidden border-glow text-lg"
+              className="btn-primary group relative overflow-hidden text-lg px-7 py-4"
               onClick={ctaSound}
-              aria-label={locale === "pt" ? "Contato via WhatsApp" : "Contact via WhatsApp"}>
+              aria-label={locale === "pt" ? "Conversar com Thiago Piola no WhatsApp" : "Chat with Thiago Piola on WhatsApp"}>
+              <span className="gradient-shift pointer-events-none absolute inset-0 opacity-20" aria-hidden />
               <MessageCircle className="relative h-5 w-5" aria-hidden />
-              <span className="relative">WhatsApp</span>
+              <span className="relative">{locale === "pt" ? "Conversar no WhatsApp" : "Chat on WhatsApp"}</span>
             </MagneticLink>
-            <MagneticLink href="#contato"
+            <MagneticLink href="/casos"
+              className="btn-secondary group relative overflow-hidden border-glow text-lg">
+              <span className="relative">{copy.ctaCases}</span>
+              <ArrowRight className="relative h-5 w-5 transition-transform group-hover:translate-x-1" aria-hidden />
+            </MagneticLink>
+            <MagneticLink href={site.linkedin} target="_blank" rel="noopener noreferrer"
               className="btn-secondary group relative overflow-hidden border-glow text-lg"
-              aria-label={locale === "pt" ? "Pedir contato pelo formulário" : "Request contact via form"}>
-              <Mail className="relative h-5 w-5" aria-hidden />
-              <span className="relative">{locale === "pt" ? "Pedir contato" : "Request contact"}</span>
+              onClick={() => trackCta("cta_linkedin_click")}>
+              <LinkedinIcon className="relative h-5 w-5" aria-hidden />
+              <span className="relative">LinkedIn</span>
             </MagneticLink>
           </motion.div>
 
 
 
-          <Reveal delay={0.65} variant="fade">
-            <p className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
-              <span className="inline-flex items-center gap-2 font-medium text-foreground">
-                <TrendingUp className="h-4 w-4 text-[var(--brand)]" aria-hidden />
-                {locale === "pt" ? "Fundador de" : "Founder of"}
-              </span>
-              {[
-                { href: site.reidasvendas, label: "Rei das Vendas" },
-                { href: "https://www.saudegpt.com", label: "SaúdeGPT" },
-                { href: "https://www.thiagolab.com", label: "Thiago Lab" },
-              ].map((item) => (
-                <span key={item.href} className="inline-flex items-center">
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center font-medium text-[var(--brand)] underline decoration-[var(--brand)]/30 underline-offset-4 transition-colors hover:decoration-[var(--brand)]"
-                  >
-                    {item.label}
-                  </a>
-                </span>
-              ))}
-            </p>
-          </Reveal>
+
         </div>
 
         <motion.div

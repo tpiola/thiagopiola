@@ -27,12 +27,14 @@ const nextConfig: NextConfig = {
     { source: "/termos-de-uso", destination: "/privacidade", permanent: true },
     { source: "/obrigado", destination: "/", permanent: true },
     { source: "/sobre", destination: "/trajetoria", permanent: true },
-    { source: "/empresas/:path*", destination: "/#resultados", permanent: true },
+    { source: "/empresas/:path*", destination: "/atuacao", permanent: true },
     { source: "/saude/:path*", destination: "/", permanent: true },
     { source: "/newsletter/:path*", destination: "/", permanent: true },
-    { source: "/blog/cinco-perguntas-para-seu-farmaceutico", destination: "/blog", permanent: true },
-    { source: "/blog/adesao-na-rotina-sem-julgamento", destination: "/blog", permanent: true },
-    { source: "/blog/educacao-em-diabetes-conversa-continuada", destination: "/blog", permanent: true },
+    { source: "/blog", destination: "/", permanent: true },
+    { source: "/blog/:slug*", destination: "/", permanent: true },
+    { source: "/oferta", destination: "https://reidasvendas.com.br", permanent: false },
+    { source: "/diagnostico", destination: "https://reidasvendas.com.br", permanent: false },
+    { source: "/industria", destination: "/atuacao", permanent: true },
   ],
   headers: async () => [
     {

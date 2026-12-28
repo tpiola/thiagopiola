@@ -194,8 +194,8 @@ export function Footer() {
                   className="mt-1.5 text-sm text-muted max-w-lg leading-relaxed"
                 >
                   {locale === "pt"
-                    ? "Conecte-se para acompanhar trajetória, resultados e posicionamento no setor farmacêutico. Perfil verificado com recomendações e histórico completo."
-                    : "Connect to follow career journey, results and positioning in the pharmaceutical sector. Verified profile with recommendations and full history."}
+                    ? "Trajetória, formação e atualizações profissionais no setor farmacêutico."
+                    : "Career, education and professional updates in the pharmaceutical sector."}
                 </motion.p>
               </div>
               <motion.a
@@ -382,26 +382,6 @@ export function Footer() {
               </motion.li>
             </ul>
 
-            {/* ── Acesse Também — botões abaixo do contato ── */}
-            <motion.div variants={fadeIn} className="mt-8">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted/50 mb-4 text-center lg:text-left">
-                {locale === "pt" ? "ACESSE TAMBÉM" : "ALSO VISIT"}
-              </p>
-              <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-                <a href={site.saudegpt} target="_blank" rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-xl border border-border bg-surface-elevated px-5 py-3 text-sm font-medium text-foreground/80 transition-all duration-300 hover:border-[var(--brand)]/25 hover:text-[var(--brand)] hover:shadow-sm hover:-translate-y-0.5"
-                >
-                  <span className="font-semibold">saudegpt</span><span className="text-muted/50">.com</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-muted/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-                <a href={site.thiagolab} target="_blank" rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-xl border border-border bg-surface-elevated px-5 py-3 text-sm font-medium text-foreground/80 transition-all duration-300 hover:border-[var(--brand)]/25 hover:text-[var(--brand)] hover:shadow-sm hover:-translate-y-0.5"
-                >
-                  <span className="font-semibold">thiagolab</span><span className="text-muted/50">.com</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-muted/50 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-              </div>
-            </motion.div>
 
           </motion.div>
         </motion.div>
@@ -425,14 +405,6 @@ export function Footer() {
             aria-hidden
           />
           <div className="flex flex-col items-center text-center gap-4">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted/50">
-              {locale === "pt" ? "CRIADO POR" : "CREATED BY"}
-            </span>
-            <a href={site.reidasvendas} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--brand)]/20 bg-[color-mix(in_srgb,var(--brand)_5%,transparent)] px-5 py-2.5 text-sm font-semibold text-[var(--brand)] transition-all duration-300 hover:border-[var(--brand)]/30 hover:bg-[color-mix(in_srgb,var(--brand)_10%,transparent)] hover:scale-[1.02]">
-              <span>rei</span><span className="text-[var(--brand)]/60">das</span><span>vendas.com.br</span>
-              <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-            </a>
             <p className="text-[11px] text-muted/50 leading-relaxed tracking-wide">
               &copy; {year} {site.name} — {locale === "pt" ? blog.footerCopyright : blog.footerCopyrightEn}
             </p>
